@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#168653"><title>社区儿童公益服务｜实习实践档案</title>
 <style>
@@ -209,7 +210,6 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,18px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.float-icon{opacity:.6;transform:none}.gallery .exhibit{animation:none!important}}
 
-/* ============ 导出代码模态框 ============ */
 .export-modal{position:fixed;inset:0;z-index:200;background:#0b3a2655;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px}
 .export-modal.show{display:flex}
 .export-box{width:min(940px,96vw);height:min(780px,92vh);background:#fff;border-radius:18px;box-shadow:0 30px 80px #0005;display:flex;flex-direction:column;overflow:hidden}
@@ -269,28 +269,42 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
  .gallery .exhibit{animation:none!important}
 }
 </style></head>
-<body class="">
+<body>
 
 <header class="topbar">
  <div class="brand">毕业实习总结　/　社会工作专业</div>
  <nav class="nav"><a href="#overview">概况</a><a href="#work">工作</a><a href="#cases">实践案例</a><a href="#growth">工作总结</a></nav>
- 
+ <div class="tools">
+  <button class="tool" id="editBtn">编辑内容</button>
+  <button class="tool primary" id="exportBtn">导出网页</button>
+ </div>
 </header>
 
 <main>
- 
- 
+ <div class="pen-rail" id="penRail" aria-hidden="true">
+  <svg id="penSvg" xmlns="http://www.w3.org/2000/svg">
+   <defs><clipPath id="penClip"><rect id="penClipRect" x="0" y="0" width="56" height="0"></rect></clipPath></defs>
+   <path id="penPath" class="doodle-path" clip-path="url(#penClip)" d=""></path>
+  </svg>
+  <div class="pen-tip" id="penTip">
+   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.2 20.8l4.3-1.1L19 8.1l-3.1-3.1L4.3 16.5l-1.1 4.3z" fill="#168653"/>
+    <path d="M17 4.2l2.8 2.8 1.4-1.4a2 2 0 0 0 0-2.8 2 2 0 0 0-2.8 0L17 4.2z" fill="#ff8068"/>
+   </svg>
+  </div>
+ </div>
+ <div id="doodleIcons" aria-hidden="true"></div>
 
  <section class="wrap cover" id="top">
   <div>
-   <div class="eyebrow" data-edit="">INTERNSHIP SUMMARY　/　2026</div>
-   <h1 data-edit="" style="font-size: 48.2447px; position: relative; top: 10px;">社区儿童公益服务<br><span>实习工作总结</span></h1>
-   <p class="sub" data-edit="" style="font-size: 15px; position: relative; top: 20px;">实习单位：北京市西城区常青藤可持续发展研究所<br>实习内容：项目筹备、儿童课程、夏令营托管、社区活动执行及项目总结。</p>
+   <div class="eyebrow" data-edit>INTERNSHIP SUMMARY　/　2026</div>
+   <h1 data-edit>社区儿童公益服务<br><span>实习工作总结</span></h1>
+   <p class="sub" data-edit>实习单位：北京市西城区常青藤可持续发展研究所<br>实习内容：项目筹备、儿童课程、夏令营托管、社区活动执行及项目总结。</p>
    <div class="meta">
-    <span data-edit="">常青藤可持续发展研究所</span>
-    <span data-edit="">「在城长生活馆」· 长龙苑社区</span>
-    <span data-edit="" style="position: relative; top: 10px;">2026.06.10 — 2026.07.28</span>
-    <span data-edit="" style="position: relative; top: 10px;">社会工作专业</span>
+    <span data-edit>常青藤可持续发展研究所</span>
+    <span data-edit>「在城长生活馆」· 长龙苑社区</span>
+    <span data-edit>2026.06.10 — 2026.07.28</span>
+    <span data-edit>社会工作专业</span>
    </div>
   </div>
   <div class="hero-art empty" data-media="hero">
@@ -300,40 +314,43 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
     <strong>现场照片预留位</strong>
     <span>点击右上角按钮上传封面照片</span>
    </div>
-   
+   <div class="media-controls">
+    <label class="mc-btn" id="heroUploadLabel">上传封面图<input type="file" accept="image/*,video/*" data-media-upload="hero"></label>
+    <button type="button" class="mc-btn" data-clear="hero" hidden>移除封面</button>
+   </div>
   </div>
  </section>
 
  <section class="section" id="overview">
   <div class="wrap">
-   <div class="section-head reveal in-view">
+   <div class="section-head">
     <div class="sec-index">
      <div class="eyebrow">01 / OVERVIEW</div>
      <div class="section-no">01</div>
     </div>
     <div>
-     <h2 data-edit="">实习机构与服务概况</h2>
-     <p class="lead" data-edit="">机构主要面向流动儿童、困境儿童及其家庭开展儿童保护与儿童发展相关服务。<div>实习期间参与机构项目筹备、社区服务执行及项目材料整理等工作。</div></p>
+     <h2 data-edit>实习机构与服务概况</h2>
+     <p class="lead" data-edit>机构主要面向流动儿童、困境儿童及其家庭开展儿童保护与儿童发展相关服务。实习期间参与机构项目筹备、社区服务执行及项目材料整理等工作。</p>
     </div>
    </div>
-   <div class="stats reveal in-view">
+   <div class="stats">
     <div class="stat"><strong>49<span style="font-size:18px">天</span></strong><span>实习周期｜2026.06.10—07.28</span></div>
     <div class="stat"><strong>3<span style="font-size:18px">周</span></strong><span>暑期夏令营课程与托管服务</span></div>
     <div class="stat"><strong>多场</strong><span>社区开放日、公益节、成果展等线下活动</span></div>
    </div>
-   <div class="intro-grid reveal in-view" style="margin-top:26px">
+   <div class="intro-grid" style="margin-top:26px">
     <article class="paper-card">
      <span class="pill">机构定位</span>
-     <h3 data-edit="">机构定位与服务对象</h3>
-     <p data-edit="">北京市西城区常青藤可持续发展研究所，以「在城长生活馆」为核心公益品牌，关注0—16岁城市流动儿童、困境儿童及其家庭，通过儿童保护基础服务与儿童社会情感发展服务，支持儿童平等成长。</p>
+     <h3 data-edit>机构定位与服务对象</h3>
+     <p data-edit>北京市西城区常青藤可持续发展研究所，以「在城长生活馆」为核心公益品牌，关注0—16岁城市流动儿童、困境儿童及其家庭，通过儿童保护基础服务与儿童社会情感发展服务，支持儿童平等成长。</p>
     </article>
     <article class="paper-card">
      <span class="pill">服务方式</span>
-     <h3 data-edit="">项目运作与服务方式</h3>
-     <p data-edit="">机构总部研发项目与课程，社区负责具体落地，并联动家庭、高校学生、社区工作者及志愿者等多方力量，形成面向儿童、家庭与社区的综合服务。</p>
+     <h3 data-edit>项目运作与服务方式</h3>
+     <p data-edit>机构总部研发项目与课程，社区负责具体落地，并联动家庭、高校学生、社区工作者及志愿者等多方力量，形成面向儿童、家庭与社区的综合服务。</p>
     </article>
    </div>
-   <div class="service-flow reveal in-view">
+   <div class="service-flow">
     <b>总部研发</b><i>→</i><b>社区落地</b><i>→</i><b>多方协同</b><i>→</i><b>过程记录与复盘</b>
    </div>
   </div>
@@ -341,45 +358,45 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
 
  <section class="section" id="work">
   <div class="wrap">
-   <div class="section-head reveal in-view">
+   <div class="section-head">
     <div class="sec-index">
      <div class="eyebrow">02 / PRACTICE</div>
      <div class="section-no">02</div>
     </div>
     <div>
-     <h2 data-edit="">实习岗位职责与主要工作</h2>
-     <p class="lead" data-edit="">实习工作覆盖项目准备、课程实施、日常托管、活动执行及结项整理，具体包括以下六个方面。</p>
+     <h2 data-edit>实习岗位职责与主要工作</h2>
+     <p class="lead" data-edit>实习工作覆盖项目准备、课程实施、日常托管、活动执行及结项整理，具体包括以下六个方面。点击卡片可展开详细内容。</p>
     </div>
    </div>
    <div class="work-grid" id="workGrid">
-    <article class="work reveal in-view" role="button" tabindex="0" aria-expanded="false">
-     <div class="n">01</div><h3 data-edit="">项目学习与资料归档</h3>
-     <div class="work-body"><p data-edit="">研读标杆项目档案与课程资料，整理活动台账，熟悉教具、课程方案及项目执行规范。</p><small>RESEARCH　/　DOCUMENTATION</small></div>
+    <article class="work" role="button" tabindex="0" aria-expanded="false">
+     <div class="n">01</div><h3 data-edit>项目学习与资料归档</h3>
+     <div class="work-body"><p data-edit>研读标杆项目档案与课程资料，整理活动台账，熟悉教具、课程方案及项目执行规范。</p><small>RESEARCH　/　DOCUMENTATION</small></div>
      <span class="hint">点击展开</span>
     </article>
-    <article class="work reveal in-view" role="button" tabindex="0" aria-expanded="false">
-     <div class="n">02</div><h3 data-edit="">活动策划与宣传</h3>
-     <div class="work-body"><p data-edit="">撰写招募文案、公众号推文，搭建灵析报名表单，设计海报、课表、捐赠回礼兑换券等物料。</p><small>PLANNING　/　COMMUNICATION</small></div>
+    <article class="work" role="button" tabindex="0" aria-expanded="false">
+     <div class="n">02</div><h3 data-edit>活动策划与宣传</h3>
+     <div class="work-body"><p data-edit>撰写招募文案、公众号推文，搭建灵析报名表单，设计海报、课表、捐赠回礼兑换券等物料。</p><small>PLANNING　/　COMMUNICATION</small></div>
      <span class="hint">点击展开</span>
     </article>
-    <article class="work reveal in-view" role="button" tabindex="0" aria-expanded="false">
-     <div class="n">03</div><h3 data-edit="">儿童课程设计与授课</h3>
-     <div class="work-body"><p data-edit="">主讲安全教育、生活化学、小熊编程、动物福利、野生动物保护与家燕生态等主题课程。</p><small>CURRICULUM　/　FACILITATION</small></div>
+    <article class="work" role="button" tabindex="0" aria-expanded="false">
+     <div class="n">03</div><h3 data-edit>儿童课程设计与授课</h3>
+     <div class="work-body"><p data-edit>主讲安全教育、生活化学、小熊编程、动物福利、野生动物保护与家燕生态等主题课程。</p><small>CURRICULUM　/　FACILITATION</small></div>
      <span class="hint">点击展开</span>
     </article>
-    <article class="work reveal in-view" role="button" tabindex="0" aria-expanded="false">
-     <div class="n">04</div><h3 data-edit="">夏令营托管与带班</h3>
-     <div class="work-body"><p data-edit="">组织签到、晨间活动、作业辅导与签退，开展小组游戏、情绪疏导、同伴矛盾调解及户外实践。</p><small>CHILD CARE　/　GROUP WORK</small></div>
+    <article class="work" role="button" tabindex="0" aria-expanded="false">
+     <div class="n">04</div><h3 data-edit>夏令营托管与带班</h3>
+     <div class="work-body"><p data-edit>组织签到、晨间活动、作业辅导与签退，开展小组游戏、情绪疏导、同伴矛盾调解及户外实践。</p><small>CHILD CARE　/　GROUP WORK</small></div>
      <span class="hint">点击展开</span>
     </article>
-    <article class="work reveal in-view" role="button" tabindex="0" aria-expanded="false">
-     <div class="n">05</div><h3 data-edit="">大型活动执行</h3>
-     <div class="work-body"><p data-edit="">参与居民开放日、社区公益节、商场公益募捐及夏令营成果展，承担现场协调、秩序维护与安全支持。</p><small>EVENT　/　COORDINATION</small></div>
+    <article class="work" role="button" tabindex="0" aria-expanded="false">
+     <div class="n">05</div><h3 data-edit>大型活动执行</h3>
+     <div class="work-body"><p data-edit>参与居民开放日、社区公益节、商场公益募捐及夏令营成果展，承担现场协调、秩序维护与安全支持。</p><small>EVENT　/　COORDINATION</small></div>
      <span class="hint">点击展开</span>
     </article>
-    <article class="work reveal in-view" role="button" tabindex="0" aria-expanded="false">
-     <div class="n">06</div><h3 data-edit="">复盘宣传与结项</h3>
-     <div class="work-body"><p data-edit="">整理照片与视频素材，制作活动剪影和回顾视频，撰写活动总结推文及项目结项材料。</p><small>REVIEW　/　ARCHIVING</small></div>
+    <article class="work" role="button" tabindex="0" aria-expanded="false">
+     <div class="n">06</div><h3 data-edit>复盘宣传与结项</h3>
+     <div class="work-body"><p data-edit>整理照片与视频素材，制作活动剪影和回顾视频，撰写活动总结推文及项目结项材料。</p><small>REVIEW　/　ARCHIVING</small></div>
      <span class="hint">点击展开</span>
     </article>
    </div>
@@ -388,130 +405,142 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
 
  <section class="section" id="cases">
   <div class="wrap">
-   <div class="section-head reveal in-view">
+   <div class="section-head">
     <div class="sec-index">
      <div class="eyebrow">03 / PROJECT CASES</div>
      <div class="section-no">03</div>
     </div>
     <div>
-     <h2 data-edit="">重点项目与实践案例</h2>
-     <p class="lead" data-edit="">选取夏令营课程与托管、家燕生态保护、少年志愿者公益募捐、社区公益活动四项实践内容进行汇报。</p>
+     <h2 data-edit>重点项目与实践案例</h2>
+     <p class="lead" data-edit>选取夏令营课程与托管、家燕生态保护、少年志愿者公益募捐、社区公益活动四项实践内容进行汇报。</p>
     </div>
    </div>
 
-   <div class="case reveal in-view">
+   <div class="case">
     <div class="case-copy">
      <div class="case-index">项目 01　/　SUMMER CAMP</div>
-     <h3 data-edit="">暑期夏令营课程与托管服务</h3>
-     <p data-edit="">参与三周夏令营的前期课程准备、日常托管、主题课程授课及活动总结。承担儿童签到签退、晨间活动、作业辅导、秩序维护、安全照护及部分主题课程独立授课等工作。</p>
+     <h3 data-edit>暑期夏令营课程与托管服务</h3>
+     <p data-edit>参与三周夏令营的前期课程准备、日常托管、主题课程授课及活动总结。承担儿童签到签退、晨间活动、作业辅导、秩序维护、安全照护及部分主题课程独立授课等工作。</p>
      <ul>
-      <li data-edit="">主题课程：防溺水、居家/交通/网络安全、生活化学实验、动物福利与生态保护。</li>
-      <li data-edit="">日常服务：签到签退、体育锻炼、小组游戏、作业辅导与安全照护。</li>
-      <li data-edit="">现场实践：儿童小法庭、社区调研、主题绘画与公益成果展示。</li>
+      <li data-edit>主题课程：防溺水、居家/交通/网络安全、生活化学实验、动物福利与生态保护。</li>
+      <li data-edit>日常服务：签到签退、体育锻炼、小组游戏、作业辅导与安全照护。</li>
+      <li data-edit>现场实践：儿童小法庭、社区调研、主题绘画与公益成果展示。</li>
      </ul>
-     <div class="case-note" data-edit="">工作重点：在保障儿童安全与活动秩序的基础上，根据儿童年龄特点调整课程内容和现场引导方式。</div>
+     <div class="case-note" data-edit>工作重点：在保障儿童安全与活动秩序的基础上，根据儿童年龄特点调整课程内容和现场引导方式。</div>
     </div>
     <div class="media empty" data-media="camp" data-mode="stack">
      <div class="stack"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>夏令营现场照片 / 视频</strong><span>可一次选择多张，自动堆叠；点击照片翻看下一张</span></div>
-     
-     
+     <div class="stack-hint">点击照片翻看下一张</div>
+     <div class="media-controls">
+      <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="camp"></label>
+      <button type="button" class="mc-btn" data-clear="camp" hidden>清空</button>
+     </div>
     </div>
    </div>
 
-   <div class="case reveal in-view">
+   <div class="case">
     <div class="case-copy">
      <div class="case-index">项目 02　/　ECOLOGY</div>
-     <h3 data-edit="">家燕生态保护主题实践</h3>
-     <p data-edit="">围绕社区家燕栖息及燕巢粪便影响居民生活的问题，组织儿童开展燕巢观察、居民访谈、人工燕巢与粪便承接板制作，并进入社区楼栋进行安装。</p>
+     <h3 data-edit>家燕生态保护主题实践</h3>
+     <p data-edit>围绕社区家燕栖息及燕巢粪便影响居民生活的问题，组织儿童开展燕巢观察、居民访谈、人工燕巢与粪便承接板制作，并进入社区楼栋进行安装。</p>
      <ul>
-      <li data-edit="">社区走访与实地观察，了解燕巢分布及居民感受。</li>
-      <li data-edit="">利用废旧材料制作人工燕巢与粪便承接板。</li>
-      <li data-edit="">走进社区楼栋实地安装，并在成果展中分享行动过程。</li>
+      <li data-edit>社区走访与实地观察，了解燕巢分布及居民感受。</li>
+      <li data-edit>利用废旧材料制作人工燕巢与粪便承接板。</li>
+      <li data-edit>走进社区楼栋实地安装，并在成果展中分享行动过程。</li>
      </ul>
-     <div class="case-note" data-edit="">流程：社区观察与访谈 → 讨论现实问题 → 制作改良设施 → 现场安装。</div>
+     <div class="case-note" data-edit>流程：社区观察与访谈 → 讨论现实问题 → 制作改良设施 → 现场安装。</div>
     </div>
     <div class="media empty" data-media="swallow" data-mode="stack">
      <div class="stack"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>家燕保护实践照片 / 视频</strong><span>可多选上传，自动堆叠；点击照片翻看下一张</span></div>
-     
-     
+     <div class="stack-hint">点击照片翻看下一张</div>
+     <div class="media-controls">
+      <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="swallow"></label>
+      <button type="button" class="mc-btn" data-clear="swallow" hidden>清空</button>
+     </div>
     </div>
    </div>
 
-   <div class="case reveal in-view">
+   <div class="case">
     <div class="case-copy">
      <div class="case-index">项目 03　/　VOLUNTEERING</div>
-     <h3 data-edit="">商场公益募捐与少年志愿者招募</h3>
-     <p data-edit="">赴良乡大学城龙湖天街开展社区公益宣传与募捐。少年志愿者负责项目介绍、公益宣讲及募捐倡导；本人负责随行安全保障、现场秩序维护、必要的辅助讲解，并完成新增志愿者信息登记和活动情况汇总。</p>
+     <h3 data-edit>商场公益募捐与少年志愿者招募</h3>
+     <p data-edit>赴良乡大学城龙湖天街开展社区公益宣传与募捐。少年志愿者负责项目介绍、公益宣讲及募捐倡导；本人负责随行安全保障、现场秩序维护、必要的辅助讲解，并完成新增志愿者信息登记和活动情况汇总。</p>
      <ul>
-      <li data-edit="">孩子自主开展项目介绍与募捐倡导。</li>
-      <li data-edit="">现场招募新的少年志愿者，扩充社区志愿力量。</li>
-      <li data-edit="">活动后登记志愿者信息、汇总情况并整理素材。</li>
+      <li data-edit>孩子自主开展项目介绍与募捐倡导。</li>
+      <li data-edit>现场招募新的少年志愿者，扩充社区志愿力量。</li>
+      <li data-edit>活动后登记志愿者信息、汇总情况并整理素材。</li>
      </ul>
-     <div class="case-note" data-edit="">本人主要承担安全保障与现场支持，儿童志愿者承担主要宣传任务。</div>
+     <div class="case-note" data-edit>本人主要承担安全保障与现场支持，儿童志愿者承担主要宣传任务。</div>
     </div>
     <div class="media empty" data-media="volunteer" data-mode="stack">
      <div class="stack"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>少年志愿者公益募捐影像</strong><span>可多选上传，自动堆叠；点击照片翻看下一张</span></div>
-     
-     
+     <div class="stack-hint">点击照片翻看下一张</div>
+     <div class="media-controls">
+      <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="volunteer"></label>
+      <button type="button" class="mc-btn" data-clear="volunteer" hidden>清空</button>
+     </div>
     </div>
    </div>
 
-   <div class="case reveal in-view">
+   <div class="case">
     <div class="case-copy">
      <div class="case-index">项目 04　/　EVENT</div>
-     <h3 data-edit="">社区活动策划与现场执行</h3>
-     <p data-edit="">参与社区居民开放日、社区公益节及夏令营公益成果展的筹备与执行，负责招募宣传、报名表单、物料清单、场地布置、现场协调及活动收尾。成果展期间协助开展摊位岗前培训，支持儿童独立值守摊位并向居民开展科普介绍。</p>
+     <h3 data-edit>社区活动策划与现场执行</h3>
+     <p data-edit>参与社区居民开放日、社区公益节及夏令营公益成果展的筹备与执行，负责招募宣传、报名表单、物料清单、场地布置、现场协调及活动收尾。成果展期间协助开展摊位岗前培训，支持儿童独立值守摊位并向居民开展科普介绍。</p>
      <ul>
-      <li data-edit="">居民开放日：自然探索互动与小熊 micro:bit 编程体验。</li>
-      <li data-edit="">社区公益节：儿童跳蚤市场、套圈、扎染及公益募捐。</li>
-      <li data-edit="">夏令营成果展：儿童担任小摊主，展示课程学习与实践成果。</li>
+      <li data-edit>居民开放日：自然探索互动与小熊 micro:bit 编程体验。</li>
+      <li data-edit>社区公益节：儿童跳蚤市场、套圈、扎染及公益募捐。</li>
+      <li data-edit>夏令营成果展：儿童担任小摊主，展示课程学习与实践成果。</li>
      </ul>
-     <div class="case-note" data-edit="">主要工作环节：活动方案与宣传 → 报名招募 → 物料及场地准备 → 现场执行 → 素材整理与总结。</div>
+     <div class="case-note" data-edit>主要工作环节：活动方案与宣传 → 报名招募 → 物料及场地准备 → 现场执行 → 素材整理与总结。</div>
     </div>
     <div class="media empty" data-media="event" data-mode="stack">
      <div class="stack"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>公益节 / 成果展照片或视频</strong><span>可多选上传，自动堆叠；点击照片翻看下一张</span></div>
-     
-     
+     <div class="stack-hint">点击照片翻看下一张</div>
+     <div class="media-controls">
+      <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="event"></label>
+      <button type="button" class="mc-btn" data-clear="event" hidden>清空</button>
+     </div>
     </div>
    </div>
 
    <div class="eyebrow" style="margin:70px 0 18px">PHOTO &amp; VIDEO RECORDS</div>
-   <h3 style="font-size:24px;margin:0 0 24px" data-edit="">实习现场影像资料</h3>
+   <h3 style="font-size:24px;margin:0 0 24px" data-edit>实习现场影像资料</h3>
 
-   <div class="gallery reveal in-view">
+   <div class="gallery">
     <div class="media empty exhibit clip clip-1" data-media="gallery1">
      <div class="media-grid"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>主视觉照片</strong><span>可多选上传</span></div>
-     
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery1"></label><button type="button" class="mc-btn" data-clear="gallery1" hidden>清空</button></div>
     </div>
     <div class="media empty exhibit clip clip-2" data-media="gallery2">
      <div class="media-grid"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>课程瞬间</strong><span>照片 / 视频</span></div>
-     
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery2"></label><button type="button" class="mc-btn" data-clear="gallery2" hidden>清空</button></div>
     </div>
     <div class="media empty exhibit clip clip-3" data-media="gallery3">
      <div class="media-grid"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>社区行动</strong><span>照片 / 视频</span></div>
-     
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery3"></label><button type="button" class="mc-btn" data-clear="gallery3" hidden>清空</button></div>
     </div>
     <div class="media empty exhibit hang hang-1" data-media="gallery4">
      <div class="media-grid"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>活动成果</strong><span>照片 / 视频</span></div>
-     
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery4"></label><button type="button" class="mc-btn" data-clear="gallery4" hidden>清空</button></div>
     </div>
     <div class="media empty exhibit hang hang-2" data-media="gallery5">
      <div class="media-grid"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>工作记录</strong><span>照片 / 视频</span></div>
-     
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery5"></label><button type="button" class="mc-btn" data-clear="gallery5" hidden>清空</button></div>
     </div>
     <div class="media empty exhibit hang hang-3" data-media="gallery6">
      <div class="media-grid"></div>
      <div class="placeholder"><span class="plus">＋</span><strong>志愿者风采</strong><span>照片 / 视频</span></div>
-     
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery6"></label><button type="button" class="mc-btn" data-clear="gallery6" hidden>清空</button></div>
     </div>
    </div>
   </div>
@@ -519,63 +548,63 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
 
  <section class="section" id="growth">
   <div class="wrap">
-   <div class="section-head reveal in-view">
+   <div class="section-head">
     <div class="sec-index">
      <div class="eyebrow">04 / REVIEW</div>
      <div class="section-no">04</div>
     </div>
     <div>
-     <h2 data-edit="">工作成果与问题反思</h2>
-     <p class="lead" data-edit="">通过参与儿童课程、日常托管和社区公益项目，进一步熟悉了儿童服务的实施流程，并积累了课程教学、活动组织、沟通协调及项目材料整理等实践经验。</p>
+     <h2 data-edit>工作成果与问题反思</h2>
+     <p class="lead" data-edit>通过参与儿童课程、日常托管和社区公益项目，进一步熟悉了儿童服务的实施流程，并积累了课程教学、活动组织、沟通协调及项目材料整理等实践经验。</p>
     </div>
    </div>
-   <div class="growth reveal in-view">
+   <div class="growth">
     <article class="growth-card">
-     <h3 data-edit="">阶段性工作产出</h3>
-     <p data-edit="">实习期间完成或参与形成的主要工作成果：</p>
+     <h3 data-edit>阶段性工作产出</h3>
+     <p data-edit>实习期间完成或参与形成的主要工作成果：</p>
      <ul>
-      <li data-edit="">多主题儿童科普课程方案、教学课件及课堂实施</li>
-      <li data-edit="">社区活动招募文案、公众号预告及活动总结推文</li>
-      <li data-edit="">线上报名表单、宣传海报、活动课表及现场物料</li>
-      <li data-edit="">夏令营影像资料整理、回顾视频剪辑及项目总结</li>
+      <li data-edit>多主题儿童科普课程方案、教学课件及课堂实施</li>
+      <li data-edit>社区活动招募文案、公众号预告及活动总结推文</li>
+      <li data-edit>线上报名表单、宣传海报、活动课表及现场物料</li>
+      <li data-edit>夏令营影像资料整理、回顾视频剪辑及项目总结</li>
      </ul>
     </article>
     <article class="growth-card light">
-     <h3 data-edit="">专业实践要点</h3>
-     <p data-edit="">在具体服务过程中形成的工作认识：</p>
+     <h3 data-edit>专业实践要点</h3>
+     <p data-edit>在具体服务过程中形成的工作认识：</p>
      <ul>
-      <li data-edit="">儿童参与需要落实到课程讨论、活动选择及实践任务等具体环节</li>
-      <li data-edit="">根据儿童年龄、能力和参与状态调整引导方式</li>
-      <li data-edit="">通过家长志愿者、高校实践生及社区人员协作完成现场服务</li>
-      <li data-edit="">在公益宣讲和成果展中，为儿童提供承担实际任务的参与机会</li>
+      <li data-edit>儿童参与需要落实到课程讨论、活动选择及实践任务等具体环节</li>
+      <li data-edit>根据儿童年龄、能力和参与状态调整引导方式</li>
+      <li data-edit>通过家长志愿者、高校实践生及社区人员协作完成现场服务</li>
+      <li data-edit>在公益宣讲和成果展中，为儿童提供承担实际任务的参与机会</li>
      </ul>
     </article>
    </div>
    <div class="eyebrow" style="margin:52px 0 10px">WHAT I WOULD IMPROVE</div>
-   <h3 style="font-size:26px;margin:0 0 18px" data-edit="">不足与下一步</h3>
+   <h3 style="font-size:26px;margin:0 0 18px" data-edit>不足与下一步</h3>
    <div class="reflection">
-    <article class="reveal in-view">
-     <h4 data-edit="">课堂节奏与分层引导</h4>
-     <p data-edit="">面对儿童年龄、兴趣和纪律状态的差异，课堂管理有时仍依赖即时提醒。今后应更早建立清晰规则，合理分组并设置小助手，兼顾秩序与儿童参与感。</p>
+    <article>
+     <h4 data-edit>课堂节奏与分层引导</h4>
+     <p data-edit>面对儿童年龄、兴趣和纪律状态的差异，课堂管理有时仍依赖即时提醒。今后应更早建立清晰规则，合理分组并设置小助手，兼顾秩序与儿童参与感。</p>
     </article>
-    <article class="reveal in-view">
-     <h4 data-edit="">工作统筹与精力分配</h4>
-     <p data-edit="">连续高强度带班、授课与活动执行时，容易出现精力透支。今后需要提前预判工作量、明确优先级，并主动协调志愿者分工。</p>
+    <article>
+     <h4 data-edit>工作统筹与精力分配</h4>
+     <p data-edit>连续高强度带班、授课与活动执行时，容易出现精力透支。今后需要提前预判工作量、明确优先级，并主动协调志愿者分工。</p>
     </article>
-    <article class="reveal in-view">
-     <h4 data-edit="">过程记录与成效评估</h4>
-     <p data-edit="">已积累较多活动照片、课程反馈与过程材料，但对儿童变化和服务成效的持续记录仍可更系统。今后可完善观察记录、反馈收集与阶段性复盘。</p>
+    <article>
+     <h4 data-edit>过程记录与成效评估</h4>
+     <p data-edit>已积累较多活动照片、课程反馈与过程材料，但对儿童变化和服务成效的持续记录仍可更系统。今后可完善观察记录、反馈收集与阶段性复盘。</p>
     </article>
    </div>
   </div>
  </section>
 
  <section class="closing">
-  <div class="wrap reveal in-view">
+  <div class="wrap">
    <div class="eyebrow">INTERNSHIP REPORT</div>
-   <h2 data-edit="">汇报结束，感谢聆听</h2>
-   <p data-edit="">以上为本人实习期间的主要工作内容、项目实践及个人总结。</p>
-   <p style="margin-top:38px;font-size:13px" data-edit="">汇报人：潘平　｜　社会工作23班　｜　2026年12月</p>
+   <h2 data-edit>汇报结束，感谢聆听</h2>
+   <p data-edit>以上为本人实习期间的主要工作内容、项目实践及个人总结。</p>
+   <p style="margin-top:38px;font-size:13px" data-edit>汇报人：潘平　｜　社会工作23班　｜　2026年12月</p>
   </div>
  </section>
 </main>
@@ -585,11 +614,38 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
  <span>CHANGQINGTENG · 2026</span>
 </footer>
 
+<div class="edit-toolbar" id="editToolbar">
+ <span class="tb-label">字号</span>
+ <button type="button" data-act="font-plus">A +</button>
+ <button type="button" data-act="font-minus">A −</button>
+ <span class="tb-label">宽度</span>
+ <button type="button" data-act="wide-plus">拉长 +</button>
+ <button type="button" data-act="wide-minus">缩短 −</button>
+ <span class="tb-label">位置</span>
+ <button type="button" data-act="up">↑</button>
+ <button type="button" data-act="down">↓</button>
+ <button type="button" data-act="left">←</button>
+ <button type="button" data-act="right">→</button>
+ <button type="button" data-act="reset">重置</button>
+ <button type="button" data-act="close">关闭</button>
+</div>
 
+<div class="edit-hint">编辑模式：点击文字后可用工具栏调整字号 / 宽度 / 位置；媒体框支持多选上传。</div>
 
-
-
-
+<div class="export-modal" id="exportModal" aria-hidden="true">
+ <div class="export-box">
+  <div class="export-head">
+   <div class="export-title">导出网页代码</div>
+   <div class="export-actions">
+    <button type="button" class="exp-btn primary" id="copyExport">复制代码</button>
+    <button type="button" class="exp-btn" id="downloadExport">下载文件</button>
+    <button type="button" class="exp-btn" id="closeExport">关闭</button>
+   </div>
+  </div>
+  <textarea id="exportCode" readonly spellcheck="false"></textarea>
+  <div class="export-tip" id="exportTip">复制后粘贴到后端替换原文件即可。</div>
+ </div>
+</div>
 
 <script>
 (function(){
@@ -600,7 +656,7 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
  var activeEl = null;
 
  /* =========================================================
-    1. 媒体管理：上传即转 dataURL（不依赖 blob 持久性）
+    1. 媒体管理：上传即转 dataURL
     ========================================================= */
  function readFileAsDataURL(file){
   return new Promise(function(res, rej){
@@ -880,7 +936,7 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
  }
 
  /* =========================================================
-    4. 滚动涂鸦笔 + 小图标（导出后元素缺失时自动跳过）
+    4. 滚动涂鸦笔 + 小图标
     ========================================================= */
  var penRail = document.getElementById('penRail');
  var penSvg = document.getElementById('penSvg');
@@ -1012,15 +1068,21 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
  }
 
  /* =========================================================
-    6. 导出：弹出代码框，一键复制
+    6. 导出：保留所有交互控件
     ========================================================= */
  function buildExportHTML(){
   var clone = document.documentElement.cloneNode(true);
-  clone.querySelectorAll('.tools,.edit-hint,.edit-toolbar,.media-controls,.media-del,.pen-rail,#doodleIcons,.stack-hint,.export-modal').forEach(function(x){ x.remove(); });
+
+  /* 只清理编辑状态，不删除任何交互控件 */
   clone.querySelectorAll('[contenteditable]').forEach(function(x){ x.removeAttribute('contenteditable'); });
-  clone.querySelectorAll('input[type=file]').forEach(function(x){ x.remove(); });
   clone.querySelectorAll('body').forEach(function(x){ x.classList.remove('editing'); });
   clone.querySelectorAll('.reveal').forEach(function(x){ x.classList.add('in-view'); });
+  clone.querySelectorAll('.work').forEach(function(x){ x.classList.remove('open'); x.setAttribute('aria-expanded','false'); });
+  var modal = clone.querySelector('#exportModal');
+  if(modal){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+  var tb = clone.querySelector('#editToolbar');
+  if(tb) tb.classList.remove('show');
+
   return '<!doctype html>\n' + clone.outerHTML;
  }
 
@@ -1034,11 +1096,13 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
    var wasEditing = editing;
    setEditing(false);
    if(editToolbar) editToolbar.classList.remove('show');
+
    var html = buildExportHTML();
    exportCode.value = html;
    exportModal.classList.add('show');
    exportModal.setAttribute('aria-hidden', 'false');
    exportTip.textContent = '代码已生成（约 ' + Math.max(1, Math.round(html.length / 1024)) + ' KB）。点「复制代码」后粘贴到后端替换原文件即可。';
+
    if(wasEditing) setEditing(true);
   });
 
@@ -1112,5 +1176,4 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
 
 })();
 </script>
-
 </body></html>
