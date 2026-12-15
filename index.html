@@ -219,7 +219,7 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
 .exp-btn{border:1px solid #b7dfc7;background:#fff;color:var(--deep);padding:8px 14px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer}
 .exp-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
 .exp-btn:hover{transform:translateY(-1px)}
-#exportCode{flex:1;width:100%;border:0;outline:0;resize:none;padding:14px 18px;font:12px/1.6 Consolas,Monaco,'Courier New',monospace;color:#17352a;background:#fbfefc;white-space:pre;overflow:auto;-webkit-user-select:text;user-select:text}
+#exportCode{flex:1;width:100%;border:0;outline:0;margin:0;padding:14px 18px;font:12px/1.6 Consolas,Monaco,'Courier New',monospace;color:#17352a;background:#fbfefc;white-space:pre;overflow:auto;-webkit-user-select:text;user-select:text}
 .export-tip{padding:10px 18px;font-size:12px;color:#4c6b5c;background:#f4fff8;border-top:1px solid #d8f0e1;line-height:1.7}
 
 @media(max-width:760px){
@@ -307,16 +307,21 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
     <span data-edit>社会工作专业</span>
    </div>
   </div>
-  <div class="hero-art empty" data-media="hero">
-   <div class="media-grid"></div>
-   <div class="placeholder">
+  <div class="hero-art" data-media="hero">
+   <div class="media-grid">
+    <div class="media-item">
+     <img src="images/cover.jpg" alt="封面现场照片">
+     <button type="button" class="media-del" title="删除这一项">×</button>
+    </div>
+   </div>
+   <div class="placeholder" style="display:none">
     <span class="plus">＋</span>
     <strong>现场照片预留位</strong>
     <span>点击右上角按钮上传封面照片</span>
    </div>
    <div class="media-controls">
-    <label class="mc-btn" id="heroUploadLabel">上传封面图<input type="file" accept="image/*,video/*" data-media-upload="hero"></label>
-    <button type="button" class="mc-btn" data-clear="hero" hidden>移除封面</button>
+    <label class="mc-btn" id="heroUploadLabel">更换封面图<input type="file" accept="image/*,video/*" data-media-upload="hero"></label>
+    <button type="button" class="mc-btn" data-clear="hero">移除封面</button>
    </div>
   </div>
  </section>
@@ -428,13 +433,21 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
      </ul>
      <div class="case-note" data-edit>工作重点：在保障儿童安全与活动秩序的基础上，根据儿童年龄特点调整课程内容和现场引导方式。</div>
     </div>
-    <div class="media empty" data-media="camp" data-mode="stack">
-     <div class="stack"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>夏令营现场照片 / 视频</strong><span>可一次选择多张，自动堆叠；点击照片翻看下一张</span></div>
+    <div class="media" data-media="camp" data-mode="stack">
+     <div class="stack">
+      <div class="stack-card"><img src="images/course-1.jpg" alt="夏令营课程"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/course-2.jpg" alt="夏令营课程"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/course-3.jpg" alt="夏令营课程"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/course-4.jpg" alt="夏令营课程"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/course-5.jpg" alt="夏令营课程"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/course-6.jpg" alt="夏令营课程"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/course-7.jpg" alt="夏令营课程"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>夏令营现场照片 / 视频</strong><span>可一次选择多张，自动堆叠；点击照片翻看下一张</span></div>
      <div class="stack-hint">点击照片翻看下一张</div>
      <div class="media-controls">
       <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="camp"></label>
-      <button type="button" class="mc-btn" data-clear="camp" hidden>清空</button>
+      <button type="button" class="mc-btn" data-clear="camp">清空</button>
      </div>
     </div>
    </div>
@@ -451,13 +464,20 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
      </ul>
      <div class="case-note" data-edit>流程：社区观察与访谈 → 讨论现实问题 → 制作改良设施 → 现场安装。</div>
     </div>
-    <div class="media empty" data-media="swallow" data-mode="stack">
-     <div class="stack"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>家燕保护实践照片 / 视频</strong><span>可多选上传，自动堆叠；点击照片翻看下一张</span></div>
+    <div class="media" data-media="swallow" data-mode="stack">
+     <div class="stack">
+      <div class="stack-card"><img src="images/swallow-1.jpg" alt="家燕保护实践"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/swallow-2.jpg" alt="家燕保护实践"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/swallow-3.jpg" alt="家燕保护实践"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/swallow-4.jpg" alt="家燕保护实践"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/swallow-5.jpg" alt="家燕保护实践"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/swallow-6.jpg" alt="家燕保护实践"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>家燕保护实践照片 / 视频</strong><span>可多选上传，自动堆叠；点击照片翻看下一张</span></div>
      <div class="stack-hint">点击照片翻看下一张</div>
      <div class="media-controls">
       <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="swallow"></label>
-      <button type="button" class="mc-btn" data-clear="swallow" hidden>清空</button>
+      <button type="button" class="mc-btn" data-clear="swallow">清空</button>
      </div>
     </div>
    </div>
@@ -474,13 +494,17 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
      </ul>
      <div class="case-note" data-edit>本人主要承担安全保障与现场支持，儿童志愿者承担主要宣传任务。</div>
     </div>
-    <div class="media empty" data-media="volunteer" data-mode="stack">
-     <div class="stack"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>少年志愿者公益募捐影像</strong><span>可多选上传，自动堆叠；点击照片翻看下一张</span></div>
+    <div class="media" data-media="volunteer" data-mode="stack">
+     <div class="stack">
+      <div class="stack-card"><img src="images/mall-1.jpg" alt="商场公益募捐"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/mall-2.jpg" alt="商场公益募捐"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/mall-3.jpg" alt="商场公益募捐"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>少年志愿者公益募捐影像</strong><span>可多选上传，自动堆叠；点击照片翻看下一张</span></div>
      <div class="stack-hint">点击照片翻看下一张</div>
      <div class="media-controls">
       <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="volunteer"></label>
-      <button type="button" class="mc-btn" data-clear="volunteer" hidden>清空</button>
+      <button type="button" class="mc-btn" data-clear="volunteer">清空</button>
      </div>
     </div>
    </div>
@@ -497,13 +521,19 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
      </ul>
      <div class="case-note" data-edit>主要工作环节：活动方案与宣传 → 报名招募 → 物料及场地准备 → 现场执行 → 素材整理与总结。</div>
     </div>
-    <div class="media empty" data-media="event" data-mode="stack">
-     <div class="stack"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>公益节 / 成果展照片或视频</strong><span>可多选上传，自动堆叠；点击照片翻看下一张</span></div>
+    <div class="media" data-media="event" data-mode="stack">
+     <div class="stack">
+      <div class="stack-card"><img src="images/community-1.jpg" alt="社区活动"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/community-2.jpg" alt="社区活动"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/community-3.jpg" alt="社区活动"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/community-4.jpg" alt="社区活动"><button type="button" class="media-del" title="删除这一项">×</button></div>
+      <div class="stack-card"><img src="images/community-5.jpg" alt="社区活动"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>公益节 / 成果展照片或视频</strong><span>可多选上传，自动堆叠；点击照片翻看下一张</span></div>
      <div class="stack-hint">点击照片翻看下一张</div>
      <div class="media-controls">
       <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="event"></label>
-      <button type="button" class="mc-btn" data-clear="event" hidden>清空</button>
+      <button type="button" class="mc-btn" data-clear="event">清空</button>
      </div>
     </div>
    </div>
@@ -512,35 +542,47 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
    <h3 style="font-size:24px;margin:0 0 24px" data-edit>实习现场影像资料</h3>
 
    <div class="gallery">
-    <div class="media empty exhibit clip clip-1" data-media="gallery1">
-     <div class="media-grid"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>主视觉照片</strong><span>可多选上传</span></div>
-     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery1"></label><button type="button" class="mc-btn" data-clear="gallery1" hidden>清空</button></div>
+    <div class="media exhibit clip clip-1" data-media="gallery1">
+     <div class="media-grid">
+      <div class="media-item"><img src="images/exhibition-1.jpg" alt="展播照片"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>主视觉照片</strong><span>可多选上传</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery1"></label><button type="button" class="mc-btn" data-clear="gallery1">清空</button></div>
     </div>
-    <div class="media empty exhibit clip clip-2" data-media="gallery2">
-     <div class="media-grid"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>课程瞬间</strong><span>照片 / 视频</span></div>
-     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery2"></label><button type="button" class="mc-btn" data-clear="gallery2" hidden>清空</button></div>
+    <div class="media exhibit clip clip-2" data-media="gallery2">
+     <div class="media-grid">
+      <div class="media-item"><img src="images/exhibition-2.jpg" alt="展播照片"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>课程瞬间</strong><span>照片 / 视频</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery2"></label><button type="button" class="mc-btn" data-clear="gallery2">清空</button></div>
     </div>
-    <div class="media empty exhibit clip clip-3" data-media="gallery3">
-     <div class="media-grid"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>社区行动</strong><span>照片 / 视频</span></div>
-     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery3"></label><button type="button" class="mc-btn" data-clear="gallery3" hidden>清空</button></div>
+    <div class="media exhibit clip clip-3" data-media="gallery3">
+     <div class="media-grid">
+      <div class="media-item"><img src="images/exhibition-3.jpg" alt="展播照片"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>社区行动</strong><span>照片 / 视频</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery3"></label><button type="button" class="mc-btn" data-clear="gallery3">清空</button></div>
     </div>
-    <div class="media empty exhibit hang hang-1" data-media="gallery4">
-     <div class="media-grid"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>活动成果</strong><span>照片 / 视频</span></div>
-     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery4"></label><button type="button" class="mc-btn" data-clear="gallery4" hidden>清空</button></div>
+    <div class="media exhibit hang hang-1" data-media="gallery4">
+     <div class="media-grid">
+      <div class="media-item"><img src="images/exhibition-4.jpg" alt="展播照片"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>活动成果</strong><span>照片 / 视频</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery4"></label><button type="button" class="mc-btn" data-clear="gallery4">清空</button></div>
     </div>
-    <div class="media empty exhibit hang hang-2" data-media="gallery5">
-     <div class="media-grid"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>工作记录</strong><span>照片 / 视频</span></div>
-     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery5"></label><button type="button" class="mc-btn" data-clear="gallery5" hidden>清空</button></div>
+    <div class="media exhibit hang hang-2" data-media="gallery5">
+     <div class="media-grid">
+      <div class="media-item"><img src="images/exhibition-5.jpg" alt="展播照片"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>工作记录</strong><span>照片 / 视频</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery5"></label><button type="button" class="mc-btn" data-clear="gallery5">清空</button></div>
     </div>
-    <div class="media empty exhibit hang hang-3" data-media="gallery6">
-     <div class="media-grid"></div>
-     <div class="placeholder"><span class="plus">＋</span><strong>志愿者风采</strong><span>照片 / 视频</span></div>
-     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery6"></label><button type="button" class="mc-btn" data-clear="gallery6" hidden>清空</button></div>
+    <div class="media exhibit hang hang-3" data-media="gallery6">
+     <div class="media-grid">
+      <div class="media-item"><img src="images/exhibition-6.jpg" alt="展播照片"><button type="button" class="media-del" title="删除这一项">×</button></div>
+     </div>
+     <div class="placeholder" style="display:none"><span class="plus">＋</span><strong>志愿者风采</strong><span>照片 / 视频</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery6"></label><button type="button" class="mc-btn" data-clear="gallery6">清空</button></div>
     </div>
    </div>
   </div>
@@ -656,7 +698,7 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
  var activeEl = null;
 
  /* =========================================================
-    1. 媒体管理：上传即转 dataURL
+    1. 媒体管理：上传即转 dataURL（但默认使用 images/ 相对路径，不卡）
     ========================================================= */
  function readFileAsDataURL(file){
   return new Promise(function(res, rej){
@@ -1068,16 +1110,15 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
  }
 
  /* =========================================================
-    6. 导出：保留所有交互控件
+    6. 导出：保留所有控件、笔、图标、上传按钮
     ========================================================= */
  function buildExportHTML(){
   var clone = document.documentElement.cloneNode(true);
 
-  /* 只清理编辑状态，不删除任何交互控件 */
   clone.querySelectorAll('[contenteditable]').forEach(function(x){ x.removeAttribute('contenteditable'); });
   clone.querySelectorAll('body').forEach(function(x){ x.classList.remove('editing'); });
   clone.querySelectorAll('.reveal').forEach(function(x){ x.classList.add('in-view'); });
-  clone.querySelectorAll('.work').forEach(function(x){ x.classList.remove('open'); x.setAttribute('aria-expanded','false'); });
+
   var modal = clone.querySelector('#exportModal');
   if(modal){ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
   var tb = clone.querySelector('#editToolbar');
@@ -1101,7 +1142,7 @@ main{overflow-x:clip;overflow-y:visible;position:relative}
    exportCode.value = html;
    exportModal.classList.add('show');
    exportModal.setAttribute('aria-hidden', 'false');
-   exportTip.textContent = '代码已生成（约 ' + Math.max(1, Math.round(html.length / 1024)) + ' KB）。点「复制代码」后粘贴到后端替换原文件即可。';
+   exportTip.textContent = '代码已生成（约 ' + Math.max(1, Math.round(html.length / 1024)) + ' KB）。图片走 images/ 路径，不会卡顿。点「复制代码」后粘贴到后端替换原文件即可。';
 
    if(wasEditing) setEditing(true);
   });
