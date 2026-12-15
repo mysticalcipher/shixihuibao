@@ -1,179 +1,976 @@
-from pathlib import Path
-import re
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#168653"><title>社区儿童公益服务｜实习实践档案</title>
+<style>
+:root{--green:#168653;--deep:#075b3c;--leaf:#dff6e8;--lime:#c8f45b;--mint:#f1fff6;--sky:#dff3ff;--blue:#2479b8;--coral:#ff8068;--yellow:#ffe36d;--ink:#17352a;--muted:#4c6b5c;--line:#cce7d7;--white:#fff;--sans:Arial,'PingFang SC','Microsoft YaHei',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4fff8;color:var(--ink);font-family:var(--sans);line-height:1.75;font-size:16px}a{color:inherit;text-decoration:none}button{font:inherit}
 
-p=Path("/mnt/data/internship_showcase.html")
-s=p.read_text()
+/* ============ TOP BAR ============ */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #d8f0e1;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(18px,5vw,76px);box-shadow:0 4px 20px #0b603010}
+.brand{font-size:13px;letter-spacing:.06em;font-weight:800;color:var(--deep)}
+.nav{display:flex;gap:26px;font-size:13px;color:#527567;font-weight:700}
+.nav a{position:relative}.nav a:after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:3px;background:var(--coral);border-radius:5px;transition:.25s}.nav a:hover:after{width:100%}
+.tools{display:flex;gap:8px}
+.tool{border:1px solid #b7dfc7;background:#fff;color:var(--deep);padding:8px 15px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
+.tool:hover{transform:translateY(-2px);box-shadow:0 6px 16px #0b603022}
+.tool.primary{background:var(--green);color:#fff;border-color:var(--green)}
 
-# 1) Replace cover upload markup with explicit placeholder + removable photo layer.
-old='<div class="hero-art"><div class="sun"></div><div class="hill"></div><div class="hill two"></div><div class="upload-note">VISUAL PLACEHOLDER · 可替换为实习现场照片</div><div class="media-controls"><label>上传封面图<input type="file" accept="image/*" data-target="hero"></label></div><img id="heroImage" alt="封面现场照片" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>'
-new='<div class="hero-art"><div class="hero-placeholder" id="heroPlaceholder"><span>现场照片</span><small>上传后将自动替换此区域</small></div><div class="media-controls hero-controls" id="heroControls"><label>上传封面图<input type="file" accept="image/*" data-target="hero"></label></div><img id="heroImage" alt="封面现场照片" style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><button class="hero-remove" id="removeHero" type="button" hidden>移除封面图 ×</button></div>'
-if old not in s: print("cover old not found")
-s=s.replace(old,new)
+main{overflow:hidden;position:relative}
+.wrap{width:min(1180px,90vw);margin:auto;position:relative;z-index:2}
+.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--green);font-weight:900}
 
-# 2) Allow multi-file uploads on each existing media upload input.
-s=s.replace('type="file" accept="image/*" data-media-upload=', 'type="file" accept="image/*" multiple data-media-upload=')
-s=s.replace('type="file" accept="video/*" data-media-upload=', 'type="file" accept="video/*" multiple data-media-upload=')
-s=s.replace('type="file" accept="image/*,video/*" data-media-upload=', 'type="file" accept="image/*,video/*" multiple data-media-upload=')
+/* ============ COVER ============ */
+.cover{width:min(1180px,90vw);min-height:630px;display:grid;grid-template-columns:1.02fr .98fr;align-items:stretch;gap:0;padding:0;background:var(--green);color:#fff;position:relative;border-radius:0 0 34px 34px}
+.cover>div:first-child{padding:clamp(44px,7vw,100px) clamp(24px,6vw,88px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.cover .eyebrow{color:var(--lime);background:#ffffff1c;display:inline-flex;align-self:flex-start;padding:8px 13px;border-radius:99px}
+.cover h1{font-size:clamp(42px,6vw,78px);line-height:1.13;letter-spacing:-.05em;margin:28px 0 22px;font-weight:900}
+.cover h1 span{display:block;color:var(--lime)}
+.cover .sub{font-size:17px;color:#e6fff0;max-width:490px;line-height:1.9}
+.meta{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:38px;padding-top:18px;border-top:1px solid #ffffff55;font-size:13px;color:#e0ffeb}
+.hero-art{min-height:520px;position:relative;background:var(--leaf);overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:0 0 34px 0}
+.hero-art:after{content:"";position:absolute;width:220px;height:220px;border:30px solid #c8f45b;border-radius:50%;right:-60px;top:-70px;opacity:.85;pointer-events:none}
+.hero-art:not(.empty):after{display:none}
 
-# 3) Expand the section number column and strengthen typography.
-s=s.replace('.section-head{display:grid;grid-template-columns:150px 1fr;gap:4vw;margin-bottom:38px}', '.section-head{display:grid;grid-template-columns:minmax(190px,24%) minmax(0,1fr);gap:3vw;margin-bottom:38px;align-items:stretch}.section-head>div:first-child{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:100%;padding:6px 0 12px;border-right:3px solid #b8e6c9}.section-head>div:last-child{min-width:0;padding-left:4px}')
-s=s.replace('.section-no{font:800 44px Georgia,serif;color:#8ccda8}', '.section-no{font:900 clamp(52px,6vw,76px)/1 Georgia,serif;color:#65bd8b;letter-spacing:-.06em}')
-s=s.replace('.section h2{font-size:clamp(28px,3.5vw,42px)', '.section h2{font-size:clamp(32px,4vw,48px)')
-s=s.replace('.lead{font-size:14px;color:var(--muted);max-width:850px}', '.lead{font-size:16px;color:#365f4d;max-width:100%;line-height:1.85}')
-s=s.replace('.paper-card p{color:var(--muted);font-size:13px;', '.paper-card p{color:#365f4d;font-size:15px;')
-s=s.replace('.work p{font-size:12px;color:var(--muted);', '.work p{font-size:14px;color:#365f4d;')
-s=s.replace('.case-copy p{color:var(--muted);font-size:13px}', '.case-copy p{color:#365f4d;font-size:15px;line-height:1.85}')
-s=s.replace('.case-copy ul{padding-left:18px;color:var(--muted);font-size:12px}', '.case-copy ul{padding-left:18px;color:#365f4d;font-size:14px;line-height:1.85}')
-s=s.replace('.growth-card p{font-size:13px;color:var(--muted)}', '.growth-card p{font-size:15px;color:#365f4d}')
-s=s.replace('.growth-card ul{padding-left:18px;font-size:12px;color:var(--muted)}', '.growth-card ul{padding-left:18px;font-size:14px;color:#365f4d;line-height:1.85}')
-s=s.replace('.reflection p{font-size:12px;color:var(--muted);margin:0}', '.reflection p{font-size:14px;color:#365f4d;line-height:1.8;margin:0}')
-s=s.replace('.stat span{font-size:11px;color:#426c58}', '.stat span{font-size:13px;color:#315f48}')
-s=s.replace('.meta{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:38px;padding-top:18px;border-top:1px solid #ffffff55;font-size:11px;', '.meta{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:38px;padding-top:18px;border-top:1px solid #ffffff55;font-size:13px;')
+/* ============ MEDIA (multi upload) ============ */
+.media{position:relative;min-height:320px;background:linear-gradient(135deg,#dff7e8,#c4edda);border:2px dashed #87cba3;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.media:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:#c8f45b55;right:-35px;bottom:-45px;pointer-events:none;z-index:0}
+.media-grid{position:absolute;inset:0;z-index:1;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:minmax(150px,1fr);overflow:auto}
+.media-item{position:relative;overflow:hidden;background:#eafbf2;display:flex}
+.media-item img,.media-item video{width:100%;height:100%;object-fit:cover;display:block}
+.media-del{position:absolute;top:6px;right:6px;z-index:3;width:26px;height:26px;border-radius:50%;border:0;background:#ffffffdd;color:#c2492f;font-size:15px;font-weight:900;cursor:pointer;line-height:1;display:grid;place-items:center;box-shadow:0 2px 10px #0002}
+.media-del:hover{background:#ffd9cf}
+.placeholder{padding:30px;text-align:center;color:#347554;max-width:320px;position:relative;z-index:2}
+.placeholder .plus{display:block;font:40px Georgia,serif;color:var(--green);line-height:1}
+.placeholder strong{display:block;font-size:14px;margin:8px;color:var(--deep)}
+.placeholder span{font-size:12px;color:#54816a}
+.media-controls{position:absolute;bottom:12px;right:12px;z-index:5;display:flex;gap:6px}
+.mc-btn{cursor:pointer;background:#fff;border:1px solid #b9dfc8;border-radius:99px;padding:8px 13px;font-size:12px;color:var(--deep);font-weight:700;box-shadow:0 4px 12px #0b603015;transition:.2s}
+.mc-btn:hover{background:var(--leaf);transform:translateY(-1px)}
+.media-controls input{display:none}
+.hero-art .media-controls{top:16px;right:16px;bottom:auto}
+.hero-art .media-grid{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr)}
 
-# 4) Make media holders adaptive multi-item galleries.
-extra_css=r"""
-/* Editable text controls */
-.editor-tools{display:none;gap:5px;align-items:center;flex-wrap:wrap}
-.editing .editor-tools{display:flex}
-.editor-tools button{border:1px solid #b7dfc7;background:#f4fff8;color:#075b3c;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:800;cursor:pointer}
-.editor-tools button:hover{background:#dff6e8}
-.editing [data-edit]{cursor:text;position:relative;outline:1px dashed #ff8068;outline-offset:3px;border-radius:3px}
-.editing [data-edit].edit-selected{outline:2px solid #ff8068;outline-offset:4px;background:#fffbe9}
-.hero-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#24754c;background:linear-gradient(135deg,#eaffef,#c5efd5 60%,#b0e5c6);z-index:0}
-.hero-placeholder:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;border:28px solid #c8f45b;right:-65px;top:-75px}
-.hero-placeholder span{font-size:22px;font-weight:900;z-index:1}
-.hero-placeholder small{font-size:12px;z-index:1}
-.hero-controls{z-index:4}
-.hero-remove{position:absolute;right:16px;bottom:16px;z-index:5;border:0;background:#fff;color:#075b3c;border-radius:999px;padding:9px 14px;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px #0002}
-.hero-remove[hidden]{display:none}
-.media.has-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));align-content:start;align-items:stretch;gap:10px;padding:54px 12px 54px;min-height:320px}
-.media.has-items:after{z-index:0}
-.media-item{position:relative;min-width:0;aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:#d9f2e2;box-shadow:0 4px 14px #0b603018;z-index:1}
-.media-item img,.media-item video{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover}
-.media-item .remove-media{position:absolute;right:7px;top:7px;z-index:3;border:0;border-radius:50%;width:28px;height:28px;background:#fff;color:#075b3c;font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0002}
-.media.has-items .placeholder{display:none!important}
-.media.has-items .media-controls{bottom:10px;right:10px}
-.case{align-items:stretch}
-@media(max-width:760px){.section-head{grid-template-columns:110px minmax(0,1fr);gap:16px}.section-head>div:first-child{padding-right:10px}.section-no{font-size:48px}.section h2{font-size:clamp(27px,7vw,36px)}.lead{font-size:14px}.media.has-items{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));padding:50px 9px}.hero-placeholder span{font-size:18px}}
-@media(max-width:420px){.section-head{grid-template-columns:82px minmax(0,1fr);gap:12px}.section-no{font-size:40px}.section-head .eyebrow{font-size:8px}}
-/* Doodle trail that follows page progress */
-.doodle-rail{position:fixed;right:18px;top:0;width:44px;height:100vh;z-index:15;pointer-events:none;opacity:.9}
-.doodle-rail svg{width:100%;height:100%;overflow:visible}
-.doodle-rail .trail{fill:none;stroke:#f07e63;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:2 9;opacity:.85}
-.doodle-pen{position:absolute;left:5px;top:12vh;font-size:27px;line-height:1;filter:drop-shadow(0 2px 2px #0002);transform:rotate(-28deg);transition:top .12s linear}
-.doodle-spark{position:absolute;right:12px;font-size:18px;opacity:0;transform:scale(.4) rotate(-25deg);transition:opacity .5s,transform .5s}
-.doodle-spark.show{opacity:1;transform:scale(1) rotate(0)}
-@media(max-width:760px){.doodle-rail{right:2px;width:30px;opacity:.65}.doodle-pen{font-size:21px;left:2px}}
-@media(prefers-reduced-motion:reduce){.doodle-pen,.doodle-spark{transition:none}}
-"""
-s=s.replace('</style>',extra_css+'</style>',1)
+/* ============ SECTION ============ */
+.section{padding:92px 0;border-top:1px solid #d8f0e1;position:relative}
+.section:nth-of-type(even){background:#edfff3}
+.section-head{display:grid;grid-template-columns:180px 1fr;gap:4vw;align-items:stretch;margin-bottom:46px}
+.sec-index{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:10px 0 10px 22px;border-left:5px solid var(--green);position:relative;min-height:138px}
+.sec-index:after{content:"";position:absolute;left:-5px;bottom:0;width:5px;height:38px;background:var(--lime);border-radius:0 0 5px 5px}
+.section-no{font:900 clamp(48px,6vw,80px)/1 Georgia,serif;color:#a9dfc1;letter-spacing:-.04em}
+.section h2{font-size:clamp(28px,3.5vw,42px);line-height:1.25;letter-spacing:-.04em;margin:6px 0 16px;color:var(--deep)}
+.lead{font-size:16px;color:var(--muted);max-width:860px;line-height:1.9}
 
-# Insert editor tools into header.
-s=s.replace('<div class="tools"><button class="tool" id="editBtn">编辑内容</button><button class="tool primary" id="exportBtn">导出网页</button></div>',
-'''<div class="tools"><div class="editor-tools" id="editorTools" aria-label="文字调整工具">
-<button type="button" data-edit-action="font-down">A−</button><button type="button" data-edit-action="font-up">A+</button>
-<button type="button" data-edit-action="width-down">框窄</button><button type="button" data-edit-action="width-up">框宽</button>
-<button type="button" data-edit-action="left">←</button><button type="button" data-edit-action="right">→</button>
-<button type="button" data-edit-action="reset">重置</button></div><button class="tool" id="editBtn">编辑内容</button><button class="tool primary" id="exportBtn">导出网页</button></div>''')
+/* ============ STATS / CARDS ============ */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0}
+.stat{padding:22px 24px;background:#fff;border-radius:18px;box-shadow:0 8px 24px #0d794015;border:1px solid #d9f2e2}
+.stat:nth-child(2){background:var(--yellow);border-color:var(--yellow)}
+.stat:nth-child(3){background:var(--sky);border-color:var(--sky)}
+.stat strong{display:block;font:900 42px Georgia,serif;color:var(--green);line-height:1.2}
+.stat span{font-size:13px;color:#3f6854}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.paper-card{background:#fff;padding:26px;border-radius:18px;border:1px solid #d9f0e2;box-shadow:0 8px 22px #0b603010}
+.paper-card:nth-child(2){background:#fff8d8;border-color:#f6e9a4}
+.paper-card h3{font-size:19px;margin:0 0 12px;color:var(--deep)}
+.paper-card p{color:var(--muted);font-size:15px;margin:0;line-height:1.9}
+.pill{display:inline-block;color:var(--green);background:var(--leaf);padding:5px 11px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.08em;margin-bottom:10px}
+.service-flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;color:var(--ink);font-size:14px}
+.service-flow b{font-weight:800;background:var(--green);color:white;padding:10px 16px;border-radius:99px}
+.service-flow b:nth-of-type(2){background:var(--blue)}
+.service-flow b:nth-of-type(3){background:#e96f59}
+.service-flow b:nth-of-type(4){background:var(--deep)}
+.service-flow i{font-style:normal;color:var(--green);font-weight:900}
 
-# Add doodle rail and helper icon markers.
-s=s.replace('<div class="edit-hint">编辑模式：点击文字修改内容；通过媒体框上传照片或视频。</div>',
-'''<div class="edit-hint">编辑模式：点击文字后，可调整字号、文本框宽度和位置；照片 / 视频支持多选上传并逐张删除。</div>
-<div class="doodle-rail" aria-hidden="true"><svg viewBox="0 0 44 1000" preserveAspectRatio="none"><path class="trail" id="doodleTrail" d="M22 0 C4 120 40 180 20 300 S40 480 20 600 S4 820 22 1000"/></svg><div class="doodle-pen" id="doodlePen">✎</div><span class="doodle-spark" style="top:18%">✦</span><span class="doodle-spark" style="top:39%">✿</span><span class="doodle-spark" style="top:62%">✧</span><span class="doodle-spark" style="top:82%">✦</span></div>''')
+/* ============ WORK ============ */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{background:#fff;padding:24px 22px;min-height:200px;border:1px solid #d7eddf;border-radius:18px;box-shadow:0 8px 22px #0b60300c;transition:transform .28s,box-shadow .28s;position:relative;overflow:hidden}
+.work:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:var(--leaf);right:-32px;top:-32px;z-index:0}
+.work:nth-child(3n+2):after{background:#fff0b0}
+.work:nth-child(3n):after{background:var(--sky)}
+.work:hover{transform:translateY(-6px);box-shadow:0 16px 30px #0b60301c}
+.work .n{font:900 28px Georgia,serif;color:var(--green);position:relative;z-index:1}
+.work h3{font-size:18px;margin:12px 0 9px;color:var(--deep);position:relative;z-index:1}
+.work p{font-size:14.5px;color:var(--muted);margin:0;position:relative;z-index:1;line-height:1.85}
+.work small{display:block;margin-top:14px;color:#39936b;font-size:10.5px;letter-spacing:.08em;font-weight:800}
 
-# Replace complete media upload and hero upload JS.
-start=s.index('function addMedia(container,file)')
-end=s.index('// Scroll-triggered reveal animation',start)
-new_js=r"""
-let selectedText=null;
-function setEditing(v){
- editing=v;body.classList.toggle('editing',v);
- document.querySelectorAll('[data-edit]').forEach(el=>el.contentEditable=v?'true':'false');
- if(!v){document.querySelectorAll('[data-edit].edit-selected').forEach(el=>el.classList.remove('edit-selected'));selectedText=null;}
- editBtn.textContent=v?'完成编辑':'编辑内容';
+/* ============ CASES ============ */
+.case{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;margin:58px 0;padding-top:30px;border-top:2px solid #cfe9d9}
+.case:nth-child(odd) .case-copy{order:2}
+.case:nth-child(odd) .media{order:1}
+.case-copy h3{font-size:clamp(23px,2.7vw,34px);line-height:1.3;margin:10px 0 14px;color:var(--deep)}
+.case-copy p{color:var(--muted);font-size:15.5px;line-height:1.9}
+.case-copy ul{padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.9}
+.case-copy li{padding:4px 0}
+.case-copy li::marker{color:var(--green)}
+.case-index{font:11.5px var(--sans);font-weight:900;color:#e56e58;letter-spacing:.12em}
+.case-note{padding:13px 15px;background:#fff3bd;border-left:4px solid #f0c83d;border-radius:0 12px 12px 0;font-size:13.5px;color:#5d5835;margin-top:18px;line-height:1.85}
+
+/* ============ GALLERY ============ */
+.gallery{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:200px 200px;gap:12px}
+.gallery .media{min-height:0}
+.gallery .media-grid{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));grid-auto-rows:minmax(72px,1fr);gap:5px}
+.gallery .placeholder{padding:10px}
+.gallery .placeholder .plus{font-size:30px}
+.gallery .placeholder strong{font-size:12px}
+.gallery .placeholder span{font-size:10.5px}
+
+/* ============ GROWTH ============ */
+.growth{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.growth-card{padding:28px;background:#fff;color:var(--ink);border:1px solid #d6eddf;border-radius:18px;box-shadow:0 8px 22px #0b603010}
+.growth-card:first-child{background:#e5f7ff;border-color:#c9e9fa}
+.growth-card.light{background:#fff6d7;border-color:#f3e7ad}
+.growth-card h3{font-size:19px;margin:0 0 14px;color:var(--deep)}
+.growth-card p{font-size:15px;color:var(--muted);line-height:1.85}
+.growth-card ul{padding-left:18px;font-size:14.5px;color:var(--muted);line-height:1.9}
+.growth-card li::marker{color:var(--green)}
+.reflection{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.reflection article{background:#fff;padding:20px;border-radius:16px;border-top:5px solid var(--green);box-shadow:0 7px 20px #0b603010}
+.reflection article:nth-child(2){border-color:var(--coral)}
+.reflection article:nth-child(3){border-color:var(--blue)}
+.reflection h4{font-size:16px;margin:0 0 9px;color:var(--deep)}
+.reflection p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.85}
+
+/* ============ CLOSING / FOOTER ============ */
+.closing{padding:72px 0;background:var(--deep);color:#fff;text-align:left;position:relative;overflow:hidden}
+.closing:after{content:"";position:absolute;width:280px;height:280px;border:45px solid var(--lime);border-radius:50%;right:8%;top:-150px;opacity:.9}
+.closing .wrap{position:relative;z-index:1}
+.closing .eyebrow{color:var(--lime)}
+.closing h2{font-size:clamp(34px,5vw,58px);letter-spacing:-.05em;margin:10px 0}
+.closing p{color:#d9f8e5;font-size:15px;line-height:1.9}
+.footer{display:flex;justify-content:space-between;gap:20px;padding:18px 5vw;color:#4c7963;font-size:11px;letter-spacing:.08em;background:#fff}
+
+/* ============ EDIT MODE ============ */
+[contenteditable="true"]{outline:2px dashed #ff8068;outline-offset:5px;border-radius:4px;cursor:text}
+.editing [data-edit]:hover{outline:2px dashed #ffc7b8;outline-offset:5px}
+.edit-hint{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:60;background:var(--deep);color:white;padding:10px 20px;border-radius:99px;font-size:12px;box-shadow:0 5px 25px #0002;white-space:nowrap}
+.editing .edit-hint{display:block}
+
+.edit-toolbar{position:fixed;z-index:70;display:none;gap:6px;padding:8px;border-radius:15px;background:#fff;border:1px solid #b9dfc8;box-shadow:0 12px 34px #0b60302e;align-items:center;flex-wrap:wrap;max-width:94vw}
+.edit-toolbar.show{display:flex}
+.edit-toolbar button{border:1px solid #d3e9dc;background:#f4fff9;color:var(--deep);border-radius:9px;padding:7px 11px;font-size:12px;font-weight:800;cursor:pointer;line-height:1;white-space:nowrap}
+.edit-toolbar button:hover{background:var(--leaf);border-color:#9ad6b6}
+.edit-toolbar button[data-act="close"]{background:#ffe7e0;border-color:#f5b9aa;color:#c2492f}
+.edit-toolbar .tb-label{font-size:11px;font-weight:800;color:#6b8b7a;padding:0 4px;letter-spacing:.05em}
+
+/* ============ SCROLL DOODLE ============ */
+.pen-rail{position:fixed;left:6px;top:0;height:100vh;width:64px;z-index:14;pointer-events:none}
+.pen-rail svg{display:block}
+.doodle-path{fill:none;stroke:#8ed3ae;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:9 15}
+.pen-tip{position:absolute;left:0;top:0;width:26px;height:26px;will-change:transform;filter:drop-shadow(0 3px 6px #0b603033);transform-origin:center}
+.pen-tip svg{display:block}
+
+#doodleIcons{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.float-icon{position:absolute;width:46px;height:46px;color:#8fd3b0;opacity:0;transform:translateY(26px) rotate(var(--rot,0deg)) scale(.55);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.float-icon.in{opacity:.75;transform:translateY(0) rotate(var(--rot,0deg)) scale(1);animation:bob 6s ease-in-out infinite}
+.float-icon svg{width:100%;height:100%}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* ============ ANIMATIONS ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+.cover>div:first-child>*{animation:riseIn .8s both}
+.cover>div:first-child>*:nth-child(2){animation-delay:.12s}
+.cover>div:first-child>*:nth-child(3){animation-delay:.24s}
+.cover>div:first-child>*:nth-child(4){animation-delay:.36s}
+.hero-art{animation:heroIn 1s .15s both}
+.hero-art:after{animation:float 7s ease-in-out infinite}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroIn{from{opacity:0;transform:translateX(35px)}to{opacity:1;transform:translateX(0)}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,18px)}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.float-icon{opacity:.6;transform:none}}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1279px){.pen-rail,#doodleIcons{display:none!important}}
+@media(max-width:760px){
+ .nav{display:none}
+ .cover{grid-template-columns:1fr;min-height:0;border-radius:0}
+ .cover>div:first-child{padding:58px 7vw}
+ .cover h1{font-size:clamp(40px,12vw,64px)}
+ .hero-art{min-height:300px;border-radius:0}
+ .section{padding:62px 0}
+ .section-head{grid-template-columns:1fr;gap:14px;margin-bottom:28px}
+ .sec-index{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:0;padding:8px 0 8px 16px}
+ .section-no{font-size:40px}
+ .stats{grid-template-columns:1fr 1fr}
+ .stat{padding:16px}
+ .stat:last-child{grid-column:span 2}
+ .intro-grid,.growth{grid-template-columns:1fr}
+ .work-grid{grid-template-columns:1fr 1fr}
+ .work{min-height:180px;padding:18px 16px}
+ .case{grid-template-columns:1fr;gap:20px;margin:38px 0}
+ .case:nth-child(odd) .case-copy,.case:nth-child(odd) .media{order:initial}
+ .media{min-height:280px}
+ .gallery{grid-template-columns:1fr 1fr;grid-template-rows:170px 145px 145px}
+ .gallery .media:first-child{grid-column:span 2;grid-row:auto}
+ .reflection{grid-template-columns:1fr;gap:10px}
+ .growth-card{padding:22px}
+ .topbar{padding:10px 5vw}
+ .brand{font-size:11px}
+ .tool{padding:7px 11px;font-size:11px}
+ .footer{flex-direction:column}
+ .service-flow{gap:6px}
+ .service-flow b{padding:7px 11px}
 }
-editBtn.addEventListener('click',()=>setEditing(!editing));
-document.querySelectorAll('[data-edit]').forEach(el=>el.addEventListener('click',()=>{
- if(!editing)return;
- document.querySelectorAll('[data-edit].edit-selected').forEach(x=>x.classList.remove('edit-selected'));
- selectedText=el;el.classList.add('edit-selected');
-}));
-document.querySelectorAll('[data-edit-action]').forEach(btn=>btn.addEventListener('click',()=>{
- if(!selectedText)return;
- const action=btn.dataset.editAction;
- const fs=parseFloat(getComputedStyle(selectedText).fontSize)||16;
- const rect=selectedText.getBoundingClientRect();
- if(action==='font-up')selectedText.style.fontSize=(fs+2)+'px';
- if(action==='font-down')selectedText.style.fontSize=Math.max(10,fs-2)+'px';
- if(action==='width-up'||action==='width-down'){
-   const current=selectedText.dataset.boxWidth?parseFloat(selectedText.dataset.boxWidth):Math.max(rect.width,120);
-   const next=Math.max(80,Math.min(window.innerWidth*.88,current+(action==='width-up'?40:-40)));
-   selectedText.dataset.boxWidth=next;selectedText.style.display='inline-block';selectedText.style.width=next+'px';selectedText.style.maxWidth='100%';
+@media(max-width:420px){
+ .work-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr}
+ .stat:last-child{grid-column:auto}
+ .gallery{grid-template-rows:150px 125px 125px}
+ .tools{gap:5px}
+ .tool{font-size:10px;padding:6px 9px}
+}
+@media print{
+ .topbar,.tools,.media-controls,.edit-hint,.edit-toolbar,.pen-rail,#doodleIcons,.media-del{display:none!important}
+ .section{break-inside:avoid;padding:40px 0}
+ .cover{min-height:auto;border-radius:0}
+ .media{break-inside:avoid}
+ .reveal{opacity:1;transform:none}
+}
+</style></head>
+<body>
+
+<header class="topbar">
+ <div class="brand">毕业实习总结　/　社会工作专业</div>
+ <nav class="nav"><a href="#overview">概况</a><a href="#work">工作</a><a href="#cases">实践案例</a><a href="#growth">工作总结</a></nav>
+ <div class="tools">
+  <button class="tool" id="editBtn">编辑内容</button>
+  <button class="tool primary" id="exportBtn">导出网页</button>
+ </div>
+</header>
+
+<main>
+ <!-- ============ 滚动涂鸦笔轨道 ============ -->
+ <div class="pen-rail" id="penRail" aria-hidden="true">
+  <svg id="penSvg" xmlns="http://www.w3.org/2000/svg">
+   <defs><clipPath id="penClip"><rect id="penClipRect" x="0" y="0" width="64" height="0"></rect></clipPath></defs>
+   <path id="penPath" class="doodle-path" clip-path="url(#penClip)" d=""></path>
+  </svg>
+  <div class="pen-tip" id="penTip">
+   <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M3.2 20.8l4.3-1.1L19 8.1l-3.1-3.1L4.3 16.5l-1.1 4.3z" fill="#168653"/>
+    <path d="M17 4.2l2.8 2.8 1.4-1.4a2 2 0 0 0 0-2.8 2 2 0 0 0-2.8 0L17 4.2z" fill="#ff8068"/>
+   </svg>
+  </div>
+ </div>
+ <div id="doodleIcons" aria-hidden="true"></div>
+
+ <!-- ============ COVER ============ -->
+ <section class="wrap cover" id="top">
+  <div>
+   <div class="eyebrow" data-edit>INTERNSHIP SUMMARY　/　2026</div>
+   <h1 data-edit>社区儿童公益服务<br><span>实习工作总结</span></h1>
+   <p class="sub" data-edit>实习单位：北京市西城区常青藤可持续发展研究所<br>实习内容：项目筹备、儿童课程、夏令营托管、社区活动执行及项目总结。</p>
+   <div class="meta">
+    <span data-edit>常青藤可持续发展研究所</span>
+    <span data-edit>「在城长生活馆」· 长龙苑社区</span>
+    <span data-edit>2026.06.10 — 07.28</span>
+    <span data-edit>社会工作专业</span>
+   </div>
+  </div>
+  <div class="hero-art empty" data-media="hero">
+   <div class="media-grid"></div>
+   <div class="placeholder hero-placeholder">
+    <span class="plus">＋</span>
+    <strong>现场照片预留位</strong>
+    <span>点击右上角按钮上传封面照片</span>
+   </div>
+   <div class="media-controls">
+    <label class="mc-btn" id="heroUploadLabel">上传封面图<input type="file" accept="image/*,video/*" data-media-upload="hero"></label>
+    <button type="button" class="mc-btn" data-clear="hero" hidden>移除封面</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- ============ 01 OVERVIEW ============ -->
+ <section class="section" id="overview">
+  <div class="wrap">
+   <div class="section-head">
+    <div class="sec-index">
+     <div class="eyebrow">01 / OVERVIEW</div>
+     <div class="section-no">01</div>
+    </div>
+    <div>
+     <h2 data-edit>实习机构与服务概况</h2>
+     <p class="lead" data-edit>机构主要面向流动儿童、困境儿童及其家庭开展儿童保护与儿童发展相关服务。实习期间参与机构项目筹备、社区服务执行及项目材料整理等工作。</p>
+    </div>
+   </div>
+
+   <div class="stats">
+    <div class="stat"><strong>49<span style="font-size:18px">天</span></strong><span>实习周期｜2026.06.10—07.28</span></div>
+    <div class="stat"><strong>3<span style="font-size:18px">周</span></strong><span>暑期夏令营课程与托管服务</span></div>
+    <div class="stat"><strong>多场</strong><span>社区开放日、公益节、成果展等线下活动</span></div>
+   </div>
+
+   <div class="intro-grid" style="margin-top:26px">
+    <article class="paper-card">
+     <span class="pill">机构定位</span>
+     <h3 data-edit>机构定位与服务对象</h3>
+     <p data-edit>北京市西城区常青藤可持续发展研究所，以「在城长生活馆」为核心公益品牌，关注0—16岁城市流动儿童、困境儿童及其家庭，通过儿童保护基础服务与儿童社会情感发展服务，支持儿童平等成长。</p>
+    </article>
+    <article class="paper-card">
+     <span class="pill">服务方式</span>
+     <h3 data-edit>项目运作与服务方式</h3>
+     <p data-edit>机构总部研发项目与课程，社区负责具体落地，并联动家庭、高校学生、社区工作者及志愿者等多方力量，形成面向儿童、家庭与社区的综合服务。</p>
+    </article>
+   </div>
+
+   <div class="service-flow">
+    <b>总部研发</b><i>→</i><b>社区落地</b><i>→</i><b>多方协同</b><i>→</i><b>过程记录与复盘</b>
+   </div>
+  </div>
+ </section>
+
+ <!-- ============ 02 WORK ============ -->
+ <section class="section" id="work">
+  <div class="wrap">
+   <div class="section-head">
+    <div class="sec-index">
+     <div class="eyebrow">02 / PRACTICE</div>
+     <div class="section-no">02</div>
+    </div>
+    <div>
+     <h2 data-edit>实习岗位职责与主要工作</h2>
+     <p class="lead" data-edit>实习工作覆盖项目准备、课程实施、日常托管、活动执行及结项整理，具体包括以下六个方面。</p>
+    </div>
+   </div>
+
+   <div class="work-grid">
+    <article class="work"><div class="n">01</div><h3 data-edit>项目学习与资料归档</h3><p data-edit>研读标杆项目档案与课程资料，整理活动台账，熟悉教具、课程方案及项目执行规范。</p><small>RESEARCH　/　DOCUMENTATION</small></article>
+    <article class="work"><div class="n">02</div><h3 data-edit>活动策划与宣传</h3><p data-edit>撰写招募文案、公众号推文，搭建灵析报名表单，设计海报、课表、捐赠回礼兑换券等物料。</p><small>PLANNING　/　COMMUNICATION</small></article>
+    <article class="work"><div class="n">03</div><h3 data-edit>儿童课程设计与授课</h3><p data-edit>主讲安全教育、生活化学、小熊编程、动物福利、野生动物保护与家燕生态等主题课程。</p><small>CURRICULUM　/　FACILITATION</small></article>
+    <article class="work"><div class="n">04</div><h3 data-edit>夏令营托管与带班</h3><p data-edit>组织签到、晨间活动、作业辅导与签退，开展小组游戏、情绪疏导、同伴矛盾调解及户外实践。</p><small>CHILD CARE　/　GROUP WORK</small></article>
+    <article class="work"><div class="n">05</div><h3 data-edit>大型活动执行</h3><p data-edit>参与居民开放日、社区公益节、商场公益募捐及夏令营成果展，承担现场协调、秩序维护与安全支持。</p><small>EVENT　/　COORDINATION</small></article>
+    <article class="work"><div class="n">06</div><h3 data-edit>复盘宣传与结项</h3><p data-edit>整理照片与视频素材，制作活动剪影和回顾视频，撰写活动总结推文及项目结项材料。</p><small>REVIEW　/　ARCHIVING</small></article>
+   </div>
+  </div>
+ </section>
+
+ <!-- ============ 03 CASES ============ -->
+ <section class="section" id="cases">
+  <div class="wrap">
+   <div class="section-head">
+    <div class="sec-index">
+     <div class="eyebrow">03 / PROJECT CASES</div>
+     <div class="section-no">03</div>
+    </div>
+    <div>
+     <h2 data-edit>重点项目与实践案例</h2>
+     <p class="lead" data-edit>选取夏令营课程与托管、家燕生态保护、少年志愿者公益募捐、社区公益活动四项实践内容进行汇报。</p>
+    </div>
+   </div>
+
+   <!-- 案例 1 -->
+   <div class="case">
+    <div class="case-copy">
+     <div class="case-index">项目 01　/　SUMMER CAMP</div>
+     <h3 data-edit>暑期夏令营课程与托管服务</h3>
+     <p data-edit>参与三周夏令营的前期课程准备、日常托管、主题课程授课及活动总结。承担儿童签到签退、晨间活动、作业辅导、秩序维护、安全照护及部分主题课程独立授课等工作。</p>
+     <ul>
+      <li data-edit>主题课程：防溺水、居家/交通/网络安全、生活化学实验、动物福利与生态保护。</li>
+      <li data-edit>日常服务：签到签退、体育锻炼、小组游戏、作业辅导与安全照护。</li>
+      <li data-edit>现场实践：儿童小法庭、社区调研、主题绘画与公益成果展示。</li>
+     </ul>
+     <div class="case-note" data-edit>工作重点：在保障儿童安全与活动秩序的基础上，根据儿童年龄特点调整课程内容和现场引导方式。</div>
+    </div>
+    <div class="media empty" data-media="camp">
+     <div class="media-grid"></div>
+     <div class="placeholder"><span class="plus">＋</span><strong>夏令营现场照片 / 视频</strong><span>可一次选择多张，自动排版；建议放置课堂、实验、小组游戏等真实影像</span></div>
+     <div class="media-controls">
+      <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="camp"></label>
+      <button type="button" class="mc-btn" data-clear="camp" hidden>清空</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- 案例 2 -->
+   <div class="case">
+    <div class="case-copy">
+     <div class="case-index">项目 02　/　ECOLOGY</div>
+     <h3 data-edit>家燕生态保护主题实践</h3>
+     <p data-edit>围绕社区家燕栖息及燕巢粪便影响居民生活的问题，组织儿童开展燕巢观察、居民访谈、人工燕巢与粪便承接板制作，并进入社区楼栋进行安装。</p>
+     <ul>
+      <li data-edit>社区走访与实地观察，了解燕巢分布及居民感受。</li>
+      <li data-edit>利用废旧材料制作人工燕巢与粪便承接板。</li>
+      <li data-edit>走进社区楼栋实地安装，并在成果展中分享行动过程。</li>
+     </ul>
+     <div class="case-note" data-edit>实践流程：社区观察与访谈 → 讨论现实问题 → 制作改良设施 → 现场安装。</div>
+    </div>
+    <div class="media empty" data-media="swallow">
+     <div class="media-grid"></div>
+     <div class="placeholder"><span class="plus">＋</span><strong>家燕保护实践照片 / 视频</strong><span>可多选上传，建议放置燕巢观察、手工制作、实地安装的过程记录</span></div>
+     <div class="media-controls">
+      <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="swallow"></label>
+      <button type="button" class="mc-btn" data-clear="swallow" hidden>清空</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- 案例 3 -->
+   <div class="case">
+    <div class="case-copy">
+     <div class="case-index">项目 03　/　VOLUNTEERING</div>
+     <h3 data-edit>商场公益募捐与少年志愿者招募</h3>
+     <p data-edit>赴良乡大学城龙湖天街开展社区公益宣传与募捐。少年志愿者负责项目介绍、公益宣讲及募捐倡导；本人负责随行安全保障、现场秩序维护、必要的辅助讲解，并完成新增志愿者信息登记和活动情况汇总。</p>
+     <ul>
+      <li data-edit>孩子自主开展项目介绍与募捐倡导。</li>
+      <li data-edit>现场招募新的少年志愿者，扩充社区志愿力量。</li>
+      <li data-edit>活动后登记志愿者信息、汇总情况并整理素材。</li>
+     </ul>
+     <div class="case-note" data-edit>本人主要承担安全保障与现场支持，儿童志愿者承担主要宣传任务。</div>
+    </div>
+    <div class="media empty" data-media="volunteer">
+     <div class="media-grid"></div>
+     <div class="placeholder"><span class="plus">＋</span><strong>少年志愿者公益募捐影像</strong><span>可多选上传，建议放置商场宣讲、与居民交流或志愿者合影</span></div>
+     <div class="media-controls">
+      <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="volunteer"></label>
+      <button type="button" class="mc-btn" data-clear="volunteer" hidden>清空</button>
+     </div>
+    </div>
+   </div>
+
+   <!-- 案例 4 -->
+   <div class="case">
+    <div class="case-copy">
+     <div class="case-index">项目 04　/　EVENT</div>
+     <h3 data-edit>社区活动策划与现场执行</h3>
+     <p data-edit>参与社区居民开放日、社区公益节及夏令营公益成果展的筹备与执行，负责招募宣传、报名表单、物料清单、场地布置、现场协调及活动收尾。成果展期间协助开展摊位岗前培训，支持儿童独立值守摊位并向居民开展科普介绍。</p>
+     <ul>
+      <li data-edit>居民开放日：自然探索互动与小熊 micro:bit 编程体验。</li>
+      <li data-edit>社区公益节：儿童跳蚤市场、套圈、扎染及公益募捐。</li>
+      <li data-edit>夏令营成果展：儿童担任小摊主，展示课程学习与实践成果。</li>
+     </ul>
+     <div class="case-note" data-edit>主要工作环节：活动方案与宣传 → 报名招募 → 物料及场地准备 → 现场执行 → 素材整理与总结。</div>
+    </div>
+    <div class="media empty" data-media="event">
+     <div class="media-grid"></div>
+     <div class="placeholder"><span class="plus">＋</span><strong>公益节 / 成果展照片或视频</strong><span>可多选上传，建议使用全景、摊位细节与儿童参与场景</span></div>
+     <div class="media-controls">
+      <label class="mc-btn">上传照片/视频<input type="file" multiple accept="image/*,video/*" data-media-upload="event"></label>
+      <button type="button" class="mc-btn" data-clear="event" hidden>清空</button>
+     </div>
+    </div>
+   </div>
+
+   <div class="eyebrow" style="margin:70px 0 18px">PHOTO &amp; VIDEO RECORDS</div>
+   <h3 style="font-size:24px;margin:0 0 24px" data-edit>实习现场影像资料</h3>
+
+   <div class="gallery">
+    <div class="media empty" data-media="gallery1">
+     <div class="media-grid"></div>
+     <div class="placeholder"><span class="plus">＋</span><strong>主视觉照片</strong><span>可多选上传</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery1"></label><button type="button" class="mc-btn" data-clear="gallery1" hidden>清空</button></div>
+    </div>
+    <div class="media empty" data-media="gallery2">
+     <div class="media-grid"></div>
+     <div class="placeholder"><span class="plus">＋</span><strong>课程瞬间</strong><span>照片 / 视频</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery2"></label><button type="button" class="mc-btn" data-clear="gallery2" hidden>清空</button></div>
+    </div>
+    <div class="media empty" data-media="gallery3">
+     <div class="media-grid"></div>
+     <div class="placeholder"><span class="plus">＋</span><strong>社区行动</strong><span>照片 / 视频</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery3"></label><button type="button" class="mc-btn" data-clear="gallery3" hidden>清空</button></div>
+    </div>
+    <div class="media empty" data-media="gallery4">
+     <div class="media-grid"></div>
+     <div class="placeholder"><span class="plus">＋</span><strong>活动成果</strong><span>照片 / 视频</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery4"></label><button type="button" class="mc-btn" data-clear="gallery4" hidden>清空</button></div>
+    </div>
+    <div class="media empty" data-media="gallery5">
+     <div class="media-grid"></div>
+     <div class="placeholder"><span class="plus">＋</span><strong>工作记录</strong><span>照片 / 视频</span></div>
+     <div class="media-controls"><label class="mc-btn">上传<input type="file" multiple accept="image/*,video/*" data-media-upload="gallery5"></label><button type="button" class="mc-btn" data-clear="gallery5" hidden>清空</button></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ============ 04 GROWTH ============ -->
+ <section class="section" id="growth">
+  <div class="wrap">
+   <div class="section-head">
+    <div class="sec-index">
+     <div class="eyebrow">04 / REVIEW</div>
+     <div class="section-no">04</div>
+    </div>
+    <div>
+     <h2 data-edit>工作成果与问题反思</h2>
+     <p class="lead" data-edit>通过参与儿童课程、日常托管和社区公益项目，进一步熟悉了儿童服务的实施流程，并积累了课程教学、活动组织、沟通协调及项目材料整理等实践经验。</p>
+    </div>
+   </div>
+
+   <div class="growth">
+    <article class="growth-card">
+     <h3 data-edit>阶段性工作产出</h3>
+     <p data-edit>实习期间完成或参与形成的主要工作成果：</p>
+     <ul>
+      <li data-edit>多主题儿童科普课程方案、教学课件及课堂实施</li>
+      <li data-edit>社区活动招募文案、公众号预告及活动总结推文</li>
+      <li data-edit>线上报名表单、宣传海报、活动课表及现场物料</li>
+      <li data-edit>夏令营影像资料整理、回顾视频剪辑及项目总结</li>
+     </ul>
+    </article>
+    <article class="growth-card light">
+     <h3 data-edit>专业实践要点</h3>
+     <p data-edit>在具体服务过程中形成的工作认识：</p>
+     <ul>
+      <li data-edit>儿童参与需要落实到课程讨论、活动选择及实践任务等具体环节</li>
+      <li data-edit>根据儿童年龄、能力和参与状态调整引导方式</li>
+      <li data-edit>通过家长志愿者、高校实践生及社区人员协作完成现场服务</li>
+      <li data-edit>在公益宣讲和成果展中，为儿童提供承担实际任务的参与机会</li>
+     </ul>
+    </article>
+   </div>
+
+   <div class="eyebrow" style="margin:52px 0 10px">WHAT I WOULD IMPROVE</div>
+   <h3 style="font-size:26px;margin:0 0 18px" data-edit>不足与下一步</h3>
+
+   <div class="reflection">
+    <article>
+     <h4 data-edit>课堂节奏与分层引导</h4>
+     <p data-edit>面对儿童年龄、兴趣和纪律状态的差异，课堂管理有时仍依赖即时提醒。今后应更早建立清晰规则，合理分组并设置小助手，兼顾秩序与儿童参与感。</p>
+    </article>
+    <article>
+     <h4 data-edit>工作统筹与精力分配</h4>
+     <p data-edit>连续高强度带班、授课与活动执行时，容易出现精力透支。今后需要提前预判工作量、明确优先级，并主动协调志愿者分工。</p>
+    </article>
+    <article>
+     <h4 data-edit>过程记录与成效评估</h4>
+     <p data-edit>已积累较多活动照片、课程反馈与过程材料，但对儿童变化和服务成效的持续记录仍可更系统。今后可完善观察记录、反馈收集与阶段性复盘。</p>
+    </article>
+   </div>
+  </div>
+ </section>
+
+ <!-- ============ CLOSING ============ -->
+ <section class="closing">
+  <div class="wrap">
+   <div class="eyebrow">INTERNSHIP REPORT</div>
+   <h2 data-edit>汇报结束</h2>
+   <p data-edit>以上为本人实习期间的主要工作内容、项目实践及个人总结。</p>
+   <p style="margin-top:38px;font-size:13px" data-edit>汇报人：潘平　｜　社会工作专业　｜　2026年12月</p>
+  </div>
+ </section>
+</main>
+
+<footer class="footer">
+ <span>毕业实习总结　/　社区儿童公益服务</span>
+ <span>CHANGQINGTENG · 2026</span>
+</footer>
+
+<!-- ============ 编辑工具栏 ============ -->
+<div class="edit-toolbar" id="editToolbar">
+ <span class="tb-label">字号</span>
+ <button type="button" data-act="font-plus">A +</button>
+ <button type="button" data-act="font-minus">A −</button>
+ <span class="tb-label">宽度</span>
+ <button type="button" data-act="wide-plus">拉长 +</button>
+ <button type="button" data-act="wide-minus">缩短 −</button>
+ <span class="tb-label">位置</span>
+ <button type="button" data-act="up">↑</button>
+ <button type="button" data-act="down">↓</button>
+ <button type="button" data-act="left">←</button>
+ <button type="button" data-act="right">→</button>
+ <button type="button" data-act="reset">重置</button>
+ <button type="button" data-act="close">关闭</button>
+</div>
+
+<div class="edit-hint">编辑模式：点击文字后可用工具栏调整字号 / 宽度 / 位置；媒体框支持多选上传。</div>
+
+<script>
+(function(){
+ "use strict";
+ var body = document.body;
+ var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ /* =========================================================
+    1. 媒体上传（支持多文件 + 移除/清空 + 封面可取消）
+    ========================================================= */
+ function createMediaNode(file){
+  var url = URL.createObjectURL(file);
+  var node;
+  if(file.type.indexOf('video/') === 0){
+   node = document.createElement('video');
+   node.controls = true;
+   node.playsInline = true;
+   node.preload = 'metadata';
+  }else{
+   node = document.createElement('img');
+   node.alt = '实习现场影像';
+  }
+  node.src = url;
+  return node;
  }
- if(action==='left'||action==='right'){
-   const current=parseFloat(selectedText.dataset.offsetX||0)+(action==='right'?8:-8);
-   selectedText.dataset.offsetX=current;selectedText.style.left=current+'px';
- }
- if(action==='reset'){selectedText.style.fontSize='';selectedText.style.width='';selectedText.style.maxWidth='';selectedText.style.display='';selectedText.style.left='';selectedText.dataset.boxWidth='';selectedText.dataset.offsetX='';}
-}));
-function addMedia(container,file){
- const ph=container.querySelector('.placeholder');if(ph)ph.style.display='none';
- container.classList.add('has-items');container.classList.remove('empty');
- const item=document.createElement('div');item.className='media-item';
- const url=URL.createObjectURL(file);let node;
- if(file.type.startsWith('video/')){node=document.createElement('video');node.controls=true;node.playsInline=true;}
- else{node=document.createElement('img');node.alt='实习现场影像';}
- node.src=url;
- const remove=document.createElement('button');remove.type='button';remove.className='remove-media';remove.textContent='×';remove.title='删除这张媒体';
- remove.addEventListener('click',()=>{URL.revokeObjectURL(url);item.remove();if(!container.querySelector('.media-item')){container.classList.remove('has-items');container.classList.add('empty');if(ph)ph.style.display='';}});
- item.append(node,remove);container.appendChild(item);
-}
-document.querySelectorAll('[data-media-upload]').forEach(input=>input.addEventListener('change',e=>{
- const target=document.querySelector(`[data-media="${input.dataset.mediaUpload}"]`);
- if(target)[...e.target.files].forEach(file=>addMedia(target,file));
- input.value='';
-}));
-const heroInput=document.querySelector('[data-target="hero"]'),heroImage=document.getElementById('heroImage');
-if(heroInput)heroInput.addEventListener('change',e=>{
- const file=e.target.files[0];if(!file)return;
- if(heroImage.dataset.objectUrl)URL.revokeObjectURL(heroImage.dataset.objectUrl);
- const url=URL.createObjectURL(file);heroImage.src=url;heroImage.dataset.objectUrl=url;heroImage.style.display='block';
- document.getElementById('heroPlaceholder').style.display='none';
- document.getElementById('heroControls').style.display='none';
- document.getElementById('removeHero').hidden=false;e.target.value='';
-});
-document.getElementById('removeHero').addEventListener('click',()=>{
- if(heroImage.dataset.objectUrl)URL.revokeObjectURL(heroImage.dataset.objectUrl);
- heroImage.removeAttribute('src');heroImage.style.display='none';heroImage.dataset.objectUrl='';
- document.getElementById('heroPlaceholder').style.display='flex';
- document.getElementById('heroControls').style.display='block';
- document.getElementById('removeHero').hidden=true;
-});
-// Doodle pen travels along the right edge as the page scrolls; sparkles appear section by section.
-const pen=document.getElementById('doodlePen'),trail=document.getElementById('doodleTrail');
-let doodleTick=false;
-function updateDoodle(){
- const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
- const progress=Math.min(1,Math.max(0,scrollY/max));
- pen.style.top=(8+progress*78)+'vh';
- trail.style.strokeDashoffset=String(-progress*260);
- doodleTick=false;
-}
-window.addEventListener('scroll',()=>{if(!doodleTick){requestAnimationFrame(updateDoodle);doodleTick=true;}},{passive:true});
-updateDoodle();
-const sparks=[...document.querySelectorAll('.doodle-spark')];
-const sparkObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
- if(entry.isIntersecting){const idx=[...document.querySelectorAll('.section')].indexOf(entry.target);const spark=sparks[Math.max(0,idx)%sparks.length];spark.classList.add('show');}
-}),{threshold:.3});
-document.querySelectorAll('.section').forEach(sec=>sparkObserver.observe(sec));
-"""
-s=s[:start]+new_js+s[end:]
 
-# Fix export to preserve multiple media and hero image; remove editor UI and doodle rail.
-s=s.replace("clone.querySelectorAll('.tools,.edit-hint,.media-controls').forEach(x=>x.remove());",
-            "clone.querySelectorAll('.tools,.edit-hint,.media-controls,.doodle-rail,.hero-remove,.remove-media').forEach(x=>x.remove());")
-# responsive header editor buttons remain compact; toolbar wraps
-s=s.replace('.tools{display:flex;gap:8px}', '.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}')
-# mobile hide less important nav already hidden
-p.write_text(s)
-print("Updated file:", p, "size:", p.stat().st_size)
+ function refreshMedia(container){
+  var grid = container.querySelector('.media-grid');
+  var has = grid && grid.children.length > 0;
+  container.classList.toggle('empty', !has);
+  var ph = container.querySelector('.placeholder');
+  if(ph) ph.style.display = has ? 'none' : '';
+  var clearBtn = container.querySelector('[data-clear]');
+  if(clearBtn) clearBtn.hidden = !has;
+  if(container.getAttribute('data-media') === 'hero'){
+   var lbl = document.getElementById('heroUploadLabel');
+   if(lbl) lbl.firstChild.nodeValue = has ? '更换封面图' : '上传封面图';
+  }
+ }
+
+ function addMediaFiles(container, files){
+  var grid = container.querySelector('.media-grid');
+  if(!grid) return;
+  Array.prototype.forEach.call(files, function(file){
+   var item = document.createElement('div');
+   item.className = 'media-item';
+   item.appendChild(createMediaNode(file));
+   var del = document.createElement('button');
+   del.type = 'button';
+   del.className = 'media-del';
+   del.textContent = '×';
+   del.title = '删除这一项';
+   del.addEventListener('click', function(){
+    item.remove();
+    refreshMedia(container);
+   });
+   item.appendChild(del);
+   grid.appendChild(item);
+  });
+  refreshMedia(container);
+ }
+
+ /* 监听所有上传 input（事件委托，多次上传/换图都有效） */
+ document.addEventListener('change', function(e){
+  var input = e.target.closest ? e.target.closest('[data-media-upload]') : null;
+  if(!input) return;
+  var key = input.getAttribute('data-media-upload');
+  var container = document.querySelector('[data-media="' + key + '"]');
+  if(!container) return;
+  var files = input.files;
+  if(files && files.length) addMediaFiles(container, files);
+  input.value = ''; /* 允许再次选择同一文件 */
+ });
+
+ /* 清空 / 移除按钮 */
+ document.addEventListener('click', function(e){
+  var clear = e.target.closest ? e.target.closest('[data-clear]') : null;
+  if(!clear) return;
+  var key = clear.getAttribute('data-clear');
+  var container = document.querySelector('[data-media="' + key + '"]');
+  if(!container) return;
+  var grid = container.querySelector('.media-grid');
+  if(grid) grid.innerHTML = '';
+  refreshMedia(container);
+ });
+
+ /* 初始状态刷新 */
+ document.querySelectorAll('[data-media]').forEach(refreshMedia);
+
+ /* =========================================================
+    2. 编辑模式 + 字号 / 宽度 / 位置 微调工具栏
+    ========================================================= */
+ var editBtn = document.getElementById('editBtn');
+ var editToolbar = document.getElementById('editToolbar');
+ var editing = false;
+ var activeEl = null;
+
+ function setEditing(v){
+  editing = v;
+  body.classList.toggle('editing', v);
+  document.querySelectorAll('[data-edit]').forEach(function(el){
+   el.contentEditable = v ? 'true' : 'false';
+  });
+  editBtn.textContent = v ? '完成编辑' : '编辑内容';
+  if(!v){
+   activeEl = null;
+   editToolbar.classList.remove('show');
+  }
+ }
+
+ editBtn.addEventListener('click', function(){ setEditing(!editing); });
+
+ function positionToolbar(){
+  if(!activeEl) return;
+  var r = activeEl.getBoundingClientRect();
+  if(r.bottom < 0 || r.top > window.innerHeight){ editToolbar.classList.remove('show'); return; }
+  editToolbar.classList.add('show');
+  var tw = editToolbar.offsetWidth || 420;
+  var th = editToolbar.offsetHeight || 46;
+  var left = r.left + r.width / 2 - tw / 2;
+  left = Math.max(8, Math.min(window.innerWidth - tw - 8, left));
+  var top = r.top - th - 12;
+  if(top < 8) top = Math.min(window.innerHeight - th - 8, r.bottom + 12);
+  editToolbar.style.left = left + 'px';
+  editToolbar.style.top = top + 'px';
+ }
+
+ document.addEventListener('click', function(e){
+  if(!editing) return;
+  if(e.target.closest('#editToolbar')) return;
+  var t = e.target.closest ? e.target.closest('[data-edit]') : null;
+  if(t){
+   activeEl = t;
+   positionToolbar();
+  }else{
+   activeEl = null;
+   editToolbar.classList.remove('show');
+  }
+ });
+
+ window.addEventListener('scroll', function(){
+  if(editing && activeEl) positionToolbar();
+ }, {passive:true});
+
+ editToolbar.addEventListener('click', function(e){
+  var btn = e.target.closest('button');
+  if(!btn) return;
+  e.preventDefault();
+  if(!activeEl) return;
+  var act = btn.getAttribute('data-act');
+  var el = activeEl;
+
+  if(act === 'close'){
+   editToolbar.classList.remove('show');
+   activeEl = null;
+   return;
+  }
+
+  var cs = window.getComputedStyle(el);
+  var fs = parseFloat(cs.fontSize) || 16;
+
+  if(act === 'font-plus'){ el.style.fontSize = (fs + 2) + 'px'; }
+  if(act === 'font-minus'){ el.style.fontSize = Math.max(10, fs - 2) + 'px'; }
+
+  if(act === 'wide-plus' || act === 'wide-minus'){
+   var w = el.getBoundingClientRect().width;
+   var nw = Math.max(80, w + (act === 'wide-plus' ? 48 : -48));
+   el.style.maxWidth = 'none';
+   el.style.width = nw + 'px';
+  }
+
+  if(act === 'up' || act === 'down' || act === 'left' || act === 'right'){
+   if(cs.position === 'static') el.style.position = 'relative';
+   var curL = parseFloat(el.style.left) || 0;
+   var curT = parseFloat(el.style.top) || 0;
+   var step = 10;
+   if(act === 'up') el.style.top = (curT - step) + 'px';
+   if(act === 'down') el.style.top = (curT + step) + 'px';
+   if(act === 'left') el.style.left = (curL - step) + 'px';
+   if(act === 'right') el.style.left = (curL + step) + 'px';
+  }
+
+  if(act === 'reset'){
+   el.style.fontSize = '';
+   el.style.width = '';
+   el.style.maxWidth = '';
+   el.style.position = '';
+   el.style.left = '';
+   el.style.top = '';
+   el.style.letterSpacing = '';
+  }
+
+  positionToolbar();
+ });
+
+ /* =========================================================
+    3. 滚动涂鸦笔
+    ========================================================= */
+ var penRail = document.getElementById('penRail');
+ var penSvg = document.getElementById('penSvg');
+ var penPath = document.getElementById('penPath');
+ var penClipRect = document.getElementById('penClipRect');
+ var penTip = document.getElementById('penTip');
+ var penLen = 0, penH = 0;
+
+ function buildPen(){
+  if(reduceMotion || window.innerWidth < 1280){
+   penRail.style.display = 'none';
+   penLen = 0;
+   return;
+  }
+  penRail.style.display = '';
+  var W = 64;
+  var H = Math.max(360, window.innerHeight);
+  penH = H;
+  penSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  penSvg.setAttribute('width', W);
+  penSvg.setAttribute('height', H);
+  penClipRect.setAttribute('width', W);
+
+  var segs = Math.max(4, Math.round(H / 140));
+  var d = 'M ' + (W / 2) + ' 0';
+  for(var i = 1; i <= segs; i++){
+   var y0 = H * (i - 1) / segs;
+   var y1 = H * i / segs;
+   var dir = (i % 2) ? 1 : -1;
+   var amp = 21;
+   d += ' C ' + (W / 2 + dir * amp) + ' ' + (y0 + (y1 - y0) * 0.34) +
+        ', ' + (W / 2 - dir * amp) + ' ' + (y0 + (y1 - y0) * 0.66) +
+        ', ' + (W / 2) + ' ' + y1;
+  }
+  penPath.setAttribute('d', d);
+  try{ penLen = penPath.getTotalLength(); }catch(err){ penLen = 0; }
+  updatePen();
+ }
+
+ function updatePen(){
+  if(!penLen || !penH) return;
+  var max = document.documentElement.scrollHeight - window.innerHeight;
+  var p = max > 0 ? Math.min(1, Math.max(0, window.pageYOffset / max)) : 0;
+  penClipRect.setAttribute('height', penH * p);
+  try{
+   var pt = penPath.getPointAtLength(penLen * p);
+   penTip.style.transform = 'translate(' + (pt.x - 13) + 'px,' + (pt.y - 13) + 'px)';
+  }catch(err){}
+ }
+
+ var penTicking = false;
+ window.addEventListener('scroll', function(){
+  if(penTicking || !penLen) return;
+  penTicking = true;
+  window.requestAnimationFrame(function(){
+   updatePen();
+   penTicking = false;
+  });
+ }, {passive:true});
+
+ /* =========================================================
+    4. 滚动时出现的小图标
+    ========================================================= */
+ var ICONS = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.8 3 6 6 6 9.2A6 6 0 0 1 6 12.2C6 9 8.2 6 12 3z"/><path d="M12 21v-9.5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.5 5.4 5.9.7-4.4 4.1 1.2 5.9L12 16.5l-5.2 2.8 1.2-5.9L3.6 9.3l5.9-.7L12 3.2z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-9.2A4 4 0 0 1 12 8.2 4 4 0 0 1 19 10.8C19 15.5 12 20 12 20z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.6 2.6M15.4 15.4L18 18M18 6l-2.6 2.6M8.6 15.4L6 18"/><circle cx="12" cy="12" r="2.4"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c2.5-8 5.5-8 8 0s5.5 8 8 0"/><circle cx="12" cy="5" r="2"/></svg>'
+ ];
+ var iconObserver = null;
+
+ function buildIcons(){
+  var layer = document.getElementById('doodleIcons');
+  if(!layer) return;
+  layer.innerHTML = '';
+  if(reduceMotion || window.innerWidth < 1280) return;
+
+  var docH = document.documentElement.scrollHeight;
+  var n = Math.max(6, Math.min(14, Math.round(docH / 900)));
+
+  if(iconObserver) iconObserver.disconnect();
+  iconObserver = ('IntersectionObserver' in window)
+   ? new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+       if(en.isIntersecting){ en.target.classList.add('in'); iconObserver.unobserve(en.target); }
+      });
+     }, {threshold:0.2})
+   : null;
+
+  for(var i = 0; i < n; i++){
+   var el = document.createElement('div');
+   el.className = 'float-icon';
+   el.innerHTML = ICONS[i % ICONS.length];
+   var y = (docH / n) * (i + 0.5) + (Math.random() * 60 - 30);
+   el.style.top = Math.round(y) + 'px';
+   var rightSide = (i % 2 === 0);
+   if(rightSide){ el.style.right = '22px'; }
+   else { el.style.left = '90px'; }
+   el.style.setProperty('--rot', (Math.random() * 34 - 17).toFixed(1) + 'deg');
+   el.style.animationDelay = (i * 0.4) + 's';
+   layer.appendChild(el);
+   if(iconObserver) iconObserver.observe(el);
+  }
+ }
+
+ /* =========================================================
+    5. 滚动揭示动画
+    ========================================================= */
+ var revealTargets = document.querySelectorAll('.section-head,.stats,.intro-grid,.service-flow,.work,.case,.gallery,.growth,.reflection article,.closing .wrap');
+ revealTargets.forEach(function(el){ el.classList.add('reveal'); });
+
+ if('IntersectionObserver' in window){
+  var revealObserver = new IntersectionObserver(function(entries){
+   entries.forEach(function(entry){
+    if(entry.isIntersecting){
+     entry.target.classList.add('in-view');
+     revealObserver.unobserve(entry.target);
+    }
+   });
+  }, {threshold:0.12, rootMargin:'0px 0px -35px 0px'});
+  revealTargets.forEach(function(el){ revealObserver.observe(el); });
+ }else{
+  revealTargets.forEach(function(el){ el.classList.add('in-view'); });
+ }
+
+ /* =========================================================
+    6. 导出网页
+    ========================================================= */
+ function serializeMedia(){
+  var nodes = document.querySelectorAll('[data-media] img, [data-media] video');
+  return Promise.all(Array.prototype.map.call(nodes, function(node){
+   if(!node.src || node.src.indexOf('data:') === 0) return Promise.resolve();
+   return fetch(node.src).then(function(r){ return r.blob(); }).then(function(b){
+    return new Promise(function(res, rej){
+     var fr = new FileReader();
+     fr.onload = function(){ node.src = fr.result; res(); };
+     fr.onerror = rej;
+     fr.readAsDataURL(b);
+    });
+   }).catch(function(){});
+  }));
+ }
+
+ document.getElementById('exportBtn').addEventListener('click', function(){
+  var wasEditing = editing;
+  setEditing(false);
+  editToolbar.classList.remove('show');
+  serializeMedia().then(function(){
+   var clone = document.documentElement.cloneNode(true);
+   clone.querySelectorAll('.tools,.edit-hint,.edit-toolbar,.media-controls,.media-del,.pen-rail,#doodleIcons').forEach(function(x){ x.remove(); });
+   clone.querySelectorAll('[contenteditable]').forEach(function(x){ x.removeAttribute('contenteditable'); });
+   clone.querySelectorAll('input[type=file]').forEach(function(x){ x.remove(); });
+   clone.querySelectorAll('body').forEach(function(x){ x.classList.remove('editing'); });
+
+   var html = '<!doctype html>\n' + clone.outerHTML;
+   var blob = new Blob([html], {type:'text/html;charset=utf-8'});
+   var a = document.createElement('a');
+   a.href = URL.createObjectURL(blob);
+   a.download = '社区儿童公益服务_实习总结.html';
+   document.body.appendChild(a);
+   a.click();
+   a.remove();
+   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1500);
+   if(wasEditing) setEditing(true);
+  });
+ });
+
+ /* =========================================================
+    7. 初始化 & 自适应重建
+    ========================================================= */
+ function rebuild(){
+  buildPen();
+  buildIcons();
+  updatePen();
+ }
+
+ var rt;
+ window.addEventListener('resize', function(){
+  clearTimeout(rt);
+  rt = setTimeout(rebuild, 260);
+ });
+
+ window.addEventListener('load', rebuild);
+ if(document.readyState === 'complete'){ rebuild(); }
+ else { document.addEventListener('DOMContentLoaded', rebuild); }
+
+ /* 图片加载完成后重建图标（文档高度变化） */
+ var imgTimer;
+ document.addEventListener('load', function(e){
+  if(e.target && (e.target.tagName === 'IMG' || e.target.tagName === 'VIDEO')){
+   clearTimeout(imgTimer);
+   imgTimer = setTimeout(function(){ buildIcons(); updatePen(); }, 400);
+  }
+ }, true);
+
+})();
+</script>
+</body>
+</html>
